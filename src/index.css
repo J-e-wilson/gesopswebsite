@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #0b1c17;
+}
+
+/* Suppress the browser's default tap-highlight flash so our own press
+   states (scale/color transitions) are the only feedback users see. */
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Focus-visible ring, not focus, so mouse users don't see a ring on click */
+:focus-visible {
+  outline: 2px solid theme('colors.brand.500');
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Oversized outline numerals used as graphic texture behind list items.
+   Stroke color is set per-use via the `--stroke` custom property (inline
+   style) since `color` itself is forced transparent on the same element. */
+.text-stroke {
+  -webkit-text-stroke: 1.5px var(--stroke, #10201a);
+  color: transparent;
+}
