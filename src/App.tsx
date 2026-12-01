@@ -1,40 +1,57 @@
-import { Header } from './components/layout/Header';
-import { Footer } from './components/layout/Footer';
-import { Hero } from './components/sections/Hero';
-import { TrustBar } from './components/sections/TrustBar';
-import { JourneySteps } from './components/sections/JourneySteps';
-import { PromiseGrid } from './components/sections/PromiseGrid';
-import { TierExplainer } from './components/sections/TierExplainer';
-import { Ussd } from './components/sections/Ussd';
-import { News } from './components/sections/News';
-import { Support } from './components/sections/Support';
-import { Partners } from './components/sections/Partners';
+import { Suspense, lazy } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { PublicLayout } from './components/layout/PublicLayout';
+import Home from './pages/Home';
+import AboutUs from './pages/AboutUs';
+import Board from './pages/Board';
+import ManagementTeam from './pages/ManagementTeam';
+import ServiceProviders from './pages/ServiceProviders';
+import DistrictRepresentatives from './pages/DistrictRepresentatives';
+import PastTrustees from './pages/PastTrustees';
+import NewsPage from './pages/News';
+import NewsDetail from './pages/NewsDetail';
+import AnnualReports from './pages/AnnualReports';
+import MemberEngagementReportsPage from './pages/MemberEngagementReports';
+import Tools from './pages/Tools';
+import Forms from './pages/Forms';
+import FactSheets from './pages/FactSheets';
+import Contact from './pages/Contact';
+
+// Code-split: the admin CRUD engine (forms, list views, auth) is dead weight
+// for the ~99% of visitors who are public site users, not GESOPS staff.
+const AdminRouter = lazy(() => import('./admin/AdminRouter').then((m) => ({ default: m.AdminRouter })));
 
 export default function App() {
   return (
-    <>
-      <a
-        href="#main-content"
-        className="fixed left-4 top-0 z-[100] -translate-y-16 rounded-b-md bg-brand-700 px-4 py-2 text-white transition-transform duration-150 ease-emil-out focus:translate-y-0"
-      >
-        Skip to main content
-      </a>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about-us" element={<AboutUs />} />
+          <Route path="/board" element={<Board />} />
+          <Route path="/management-team" element={<ManagementTeam />} />
+          <Route path="/service-providers" element={<ServiceProviders />} />
+          <Route path="/district-representatives" element={<DistrictRepresentatives />} />
+          <Route path="/past-trustees" element={<PastTrustees />} />
+          <Route path="/news" element={<NewsPage />} />
+          <Route path="/news/:slug" element={<NewsDetail />} />
+          <Route path="/annual-reports" element={<AnnualReports />} />
+          <Route path="/member-engagement-reports" element={<MemberEngagementReportsPage />} />
+          <Route path="/tools" element={<Tools />} />
+          <Route path="/forms" element={<Forms />} />
+          <Route path="/fact-sheets" element={<FactSheets />} />
+          <Route path="/contact" element={<Contact />} />
+        </Route>
 
-      <Header />
-
-      <main id="main-content">
-        <Hero />
-        <TrustBar />
-        <JourneySteps />
-        <PromiseGrid />
-        <TierExplainer />
-        <Ussd />
-        <News />
-        <Support />
-        <Partners />
-      </main>
-
-      <Footer />
-    </>
+        <Route
+          path="/admin/*"
+          element={
+            <Suspense fallback={<div className="flex min-h-dvh items-center justify-center text-sm text-gray-500">Loading…</div>}>
+              <AdminRouter />
+            </Suspense>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }

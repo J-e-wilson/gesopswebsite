@@ -3,9 +3,11 @@
 @tailwind utilities;
 
 :root {
+  /* Content fades (scroll reveals, crossfades) — not gesture-driven, so a
+     fixed curve is appropriate. Anything the user can touch (dropdowns,
+     drawers, presses) uses Framer Motion springs instead — see lib/motion.ts. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html {
@@ -13,8 +15,9 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  color: #0b1c17;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-optical-sizing: auto;
+  color: #10201a;
 }
 
 /* Suppress the browser's default tap-highlight flash so our own press
@@ -24,7 +27,31 @@ a, button {
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/*
+ * Tracking is size-specific, never one value for every size: large display
+ * text wants negative tracking (letters read too far apart as they grow),
+ * body text wants near-zero. Leading tracks size inversely — tight on large
+ * headings, loose on body copy. These defaults apply automatically; a
+ * component only needs an explicit tracking-* override for a genuine
+ * exception (e.g. a small uppercase label wants slightly *positive* tracking).
+ */
+h1 {
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+h2 {
+  letter-spacing: -0.018em;
+  line-height: 1.1;
+}
+h3 {
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+p {
+  letter-spacing: 0;
 }
 
 /* Focus-visible ring, not focus, so mouse users don't see a ring on click */
@@ -36,6 +63,16 @@ h1, h2, h3, h4, .font-display {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Translucent chrome (header, popovers) drops to a near-solid fill and loses
+   its blur when the user has asked for reduced transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .material {
+    background-color: white !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }
 

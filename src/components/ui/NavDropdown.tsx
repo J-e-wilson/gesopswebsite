@@ -1,16 +1,18 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { popoverScale } from '../../lib/motion';
+import type { NavLink } from '../../lib/nav';
 
-interface NavDropdownItem {
-  label: string;
-  href: string;
-}
+const ITEM_CLASSES = 'block px-4 py-2 text-sm text-gray-700 transition-colors duration-150 ease-emil-out hover:bg-brand-50 hover:text-brand-700';
 
 interface NavDropdownProps {
   label: string;
-  items: NavDropdownItem[];
+  items: NavLink[];
+  /** Overrides the trigger's idle/hover text color — e.g. white tones when
+   * the header hosting it is blended transparently over a dark background. */
+  triggerClassName?: string;
 }
 
 /**
@@ -18,7 +20,7 @@ interface NavDropdownProps {
  * from center, never from scale(0)), opens on hover or keyboard focus, and
  * closes on Escape or when focus/pointer leaves the trigger+panel group.
  */
-export function NavDropdown({ label, items }: NavDropdownProps) {
+export function NavDropdown({ label, items, triggerClassName }: NavDropdownProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -53,7 +55,7 @@ export function NavDropdown({ label, items }: NavDropdownProps) {
       <button
         ref={triggerRef}
         type="button"
-        className="flex items-center gap-1 px-3 py-2 text-[13px] font-medium tracking-wide text-gray-600 transition-colors duration-150 ease-emil-out hover:text-brand-700"
+        className={`flex items-center gap-1 border-b-2 px-3 py-2 text-[13px] font-medium tracking-wide transition-colors duration-150 ease-emil-out ${triggerClassName ?? 'border-transparent text-gray-600 hover:text-brand-700'}`}
         aria-expanded={open}
         aria-haspopup="true"
       >
@@ -79,16 +81,18 @@ export function NavDropdown({ label, items }: NavDropdownProps) {
             animate="visible"
             exit="exit"
           >
-            <div className="rounded-xl border border-gray-100 bg-white py-2 shadow-lg">
-              {items.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="block px-4 py-2 text-sm text-gray-700 transition-colors duration-150 ease-emil-out hover:bg-brand-50 hover:text-brand-700"
-                >
-                  {item.label}
-                </a>
-              ))}
+            <div className="material rounded-xl border border-white/60 bg-white/80 py-2 shadow-lg backdrop-blur-xl backdrop-saturate-[1.8]">
+              {items.map((item) =>
+                item.external ? (
+                  <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className={ITEM_CLASSES}>
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link key={item.label} to={item.href} className={ITEM_CLASSES}>
+                    {item.label}
+                  </Link>
+                ),
+              )}
             </div>
           </motion.div>
         )}

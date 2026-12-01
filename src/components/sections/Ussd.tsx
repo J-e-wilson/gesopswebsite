@@ -1,5 +1,6 @@
 import { Reveal } from '../ui/Reveal';
 import { StaggerGroup, StaggerItem } from '../ui/StaggerGrid';
+import { Container } from '../ui/Container';
 
 const keypadRows = [
   ['1', '2', '3'],
@@ -20,16 +21,16 @@ export function Ussd() {
   return (
     <section id="ussd" className="relative overflow-hidden bg-navy-950 py-28 lg:py-36">
       <div className="pointer-events-none absolute right-0 top-1/2 h-[36rem] w-[36rem] -translate-y-1/2 translate-x-1/3 rounded-full bg-torch-600/20 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <Container size="wide" className="grid items-center gap-16 lg:grid-cols-2">
         <Reveal>
           <span className="font-mono text-xs uppercase tracking-[0.15em] text-navy-300">[ No Smartphone? No Problem ]</span>
           <h2 className="mb-5 mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">Register &amp; check your balance via USSD</h2>
           <p className="mb-10 text-lg leading-relaxed text-navy-200/80">
-            Dial our short code on any mobile phone to register as a member, check your contribution balance, or request a statement &mdash; no internet connection required.
+            Dial our short code on any mobile phone to register as a member, check your contribution balance, or request a statement. No internet connection required.
           </p>
           <div className="border-t-2 border-white/20 pt-6">
             <div className="font-display text-6xl font-bold tracking-tight text-white sm:text-7xl">*733#</div>
-            <div className="mt-2 text-sm text-navy-300">Dial from any mobile phone &mdash; no internet required</div>
+            <div className="mt-2 text-sm text-navy-300">Dial from any mobile phone. No internet required.</div>
           </div>
         </Reveal>
 
@@ -90,7 +91,7 @@ export function Ussd() {
             ))}
           </StaggerGroup>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

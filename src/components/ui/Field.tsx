@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import type { InputHTMLAttributes, LabelHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import type { HTMLAttributes, InputHTMLAttributes, LabelHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 
 /**
  * Shared focus treatment for every form field: a border-color + ring transition,
@@ -12,6 +12,19 @@ const FIELD_BASE =
 
 export function FieldLabel({ className, ...props }: LabelHTMLAttributes<HTMLLabelElement>) {
   return <label className={['mb-1.5 block text-xs font-medium text-gray-600', className].filter(Boolean).join(' ')} {...props} />;
+}
+
+export function FieldHint({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
+  return <p className={['mt-1 text-xs text-gray-500', className].filter(Boolean).join(' ')} {...props} />;
+}
+
+export function FieldError({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
+  return <p role="alert" className={['mt-1 text-xs font-medium text-red-600', className].filter(Boolean).join(' ')} {...props} />;
+}
+
+/** Appends the error-state border/ring to FIELD_BASE when a field is invalid. */
+export function fieldErrorClass(hasError: boolean) {
+  return hasError ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15' : '';
 }
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(

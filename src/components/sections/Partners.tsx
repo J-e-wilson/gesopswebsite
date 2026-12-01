@@ -1,4 +1,6 @@
 import { StaggerGroup, StaggerItem } from '../ui/StaggerGrid';
+import { Container } from '../ui/Container';
+import { scaleItem } from '../../lib/motion';
 
 interface Partner {
   name: string;
@@ -16,11 +18,11 @@ const partners: Partner[] = [
 export function Partners() {
   return (
     <section className="bg-brand-50 py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Container size="wide">
         <p className="mb-12 text-center font-mono text-xs uppercase tracking-[0.15em] text-ink/70">In partnership with</p>
         <StaggerGroup className="flex flex-wrap items-center justify-center gap-x-16 gap-y-10">
           {partners.map((partner) => (
-            <StaggerItem key={partner.name} className="group">
+            <StaggerItem key={partner.name} variant={scaleItem} className="group">
               {partner.logo ? (
                 <img
                   src={partner.logo}
@@ -35,7 +37,7 @@ export function Partners() {
             </StaggerItem>
           ))}
         </StaggerGroup>
-      </div>
+      </Container>
     </section>
   );
 }

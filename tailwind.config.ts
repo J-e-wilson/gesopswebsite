@@ -5,9 +5,32 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'monospace'],
+        // System font stack: renders real San Francisco on Apple devices (Text
+        // and Display optical sizes switch automatically), Segoe UI on Windows,
+        // Roboto on Android. One family for both text and display, per Apple's
+        // own convention — hierarchy comes from weight/size/leading, not a
+        // second typeface. No redistributed font files, no Apple trademarks.
+        sans: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"SF Pro Text"',
+          '"Segoe UI"',
+          'Roboto',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+        ],
+        display: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"SF Pro Display"',
+          '"Segoe UI"',
+          'Roboto',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+        ],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       colors: {
         // Sampled directly from the GESOPS crest: green (ring/rising phoenix)
@@ -57,7 +80,6 @@ export default {
       transitionTimingFunction: {
         'emil-out': 'cubic-bezier(0.23, 1, 0.32, 1)',
         'emil-in-out': 'cubic-bezier(0.77, 0, 0.175, 1)',
-        'emil-drawer': 'cubic-bezier(0.32, 0.72, 0, 1)',
       },
     },
   },

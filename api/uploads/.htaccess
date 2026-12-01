@@ -1,0 +1,6 @@
+# Defense in depth: uploaded files are validated by MIME type before being
+# saved, but this ensures nothing under uploads/ is ever executed as PHP even
+# if that check were ever bypassed.
+<FilesMatch "\.ph(p[3457]?|t|tml)$">
+  Require all denied
+</FilesMatch>
