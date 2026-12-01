@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/layout/PageHeader';
+import { HelpStrip } from '../components/sections/HelpStrip';
 import { StaggerGroup, StaggerItem } from '../components/ui/StaggerGrid';
 import { Skeleton } from '../components/ui/Skeleton';
 import { Container } from '../components/ui/Container';
@@ -8,24 +9,26 @@ import type { ServiceProviderCategory, ServiceProvider } from '../lib/cmsTypes';
 const TINTS = ['border-brand-600', 'border-navy-700', 'border-torch-600'];
 
 /**
- * Real, verified logos for the providers seeded today — keyed by exact
+ * Real, verified logos for the providers seeded today, keyed by exact
  * company_name so a staff rename or a newly added provider through the
  * admin panel falls back to the plain text pill instead of breaking.
- * IC Asset Managers' only available brand asset is reverse-colorway (white
- * mark on dark), hence `dark: true` to flip that one card's background
- * instead of forcing a white logo onto a white card.
+ * Every logo sits on the same white tile. IC Asset Managers' original asset
+ * is a white mark for dark backgrounds, so ic-asset-managers-ink.png is that
+ * same mark recoloured to the site's ink (orange dots untouched).
+ * `height` evens out the logos' visual weight: wide wordmarks need less
+ * height than stacked ones to read at the same size.
  */
-const PROVIDER_LOGOS: Record<string, { src: string; dark?: boolean }> = {
-  'IC Asset Managers': { src: '/assets/images/providers/ic-asset-managers.png', dark: true },
-  'InvestCorp Asset Management Ltd': { src: '/assets/images/providers/investcorp.png' },
-  'WAICA Re Capital Limited': { src: '/assets/images/providers/waica-re-capital.png' },
-  'Universal Merchant Bank Limited': { src: '/assets/images/providers/umb.png' },
-  'Apex Trustee Limited': { src: '/assets/images/providers/apex-trustee.png' },
+const PROVIDER_LOGOS: Record<string, { src: string; height: string }> = {
+  'IC Asset Managers': { src: '/assets/images/providers/ic-asset-managers-ink.png', height: 'h-14' },
+  'InvestCorp Asset Management Ltd': { src: '/assets/images/providers/investcorp.png', height: 'h-9' },
+  'WAICA Re Capital Limited': { src: '/assets/images/providers/waica-re-capital.png', height: 'h-11' },
+  'Universal Merchant Bank Limited': { src: '/assets/images/providers/umb.png', height: 'h-11' },
+  'Apex Trustee Limited': { src: '/assets/images/providers/apex-trustee.png', height: 'h-16' },
 };
 
 function CategoriesSkeleton() {
   return (
-    <Container size="table" className="space-y-14 py-20 lg:py-28">
+    <Container size="table" className="space-y-14 pb-20 pt-14 lg:pb-28 lg:pt-16">
       {Array.from({ length: 3 }).map((_, i) => (
         <div key={i} className="space-y-4 border-t-2 border-gray-100 pt-6">
           <Skeleton className="h-6 w-40" />
@@ -59,7 +62,7 @@ export default function ServiceProviders() {
         title="Service Providers"
         description="GESOPS works with licensed, regulated service providers across fund management, custody, and administration to safeguard and grow member contributions."
       />
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white pb-20 pt-14 lg:pb-28 lg:pt-16">
         <Container size="table">
           {categoriesState.status === 'error' || providersState.status === 'error' ? (
             <Notice title="Couldn't load this content" body="Something went wrong reaching the content service. Please refresh, or try again shortly." />
@@ -86,18 +89,18 @@ export default function ServiceProviders() {
                         return (
                           <li
                             key={provider.id}
-                            className={`rounded-lg border p-5 ${logo.dark ? 'border-ink bg-ink' : 'border-gray-200 bg-white'}`}
+                            className="flex flex-col items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white px-5 pb-4 pt-6 transition-[border-color,box-shadow] duration-200 ease-emil-out hover:border-brand-600/30 hover:shadow-[0_10px_30px_-18px_rgba(16,32,26,0.35)]"
                           >
-                            <div className="flex h-12 items-center justify-center">
+                            <div className="flex h-16 w-full items-center justify-center">
                               <img
                                 src={logo.src}
                                 alt=""
                                 loading="lazy"
                                 decoding="async"
-                                className="max-h-full max-w-full object-contain"
+                                className={`${logo.height} w-auto max-w-[85%] object-contain`}
                               />
                             </div>
-                            <div className={`mt-3 text-center text-xs font-medium ${logo.dark ? 'text-white' : 'text-gray-600'}`}>
+                            <div className="w-full border-t border-gray-100 pt-3 text-center text-xs font-medium text-gray-600">
                               {provider.company_name}
                             </div>
                           </li>
@@ -110,6 +113,7 @@ export default function ServiceProviders() {
           )}
         </Container>
       </section>
+      <HelpStrip title="Have a question for the Scheme?" body="Our support team can answer your question or pass it on to the right person." />
     </>
   );
 }

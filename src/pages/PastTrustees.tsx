@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/layout/PageHeader';
+import { HelpStrip } from '../components/sections/HelpStrip';
 import { Reveal } from '../components/ui/Reveal';
 import { DataBoundary } from '../components/ui/DataBoundary';
 import { TableSkeleton } from '../components/ui/Skeleton';
@@ -12,7 +13,7 @@ export default function PastTrustees() {
   return (
     <>
       <PageHeader title="Past Trustees" description="Honouring the trustees who have served on the GESOPS Board of Trustees since the Scheme&rsquo;s founding in 2016." />
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white pb-20 pt-14 lg:pb-28 lg:pt-16">
         <Container size="table">
           <DataBoundary state={state} loading={<TableSkeleton />}>
             {(trustees) => (
@@ -46,6 +47,7 @@ export default function PastTrustees() {
           </DataBoundary>
         </Container>
       </section>
+      <HelpStrip title="Have a question for the Scheme?" body="Our support team can answer your question or pass it on to the right person." />
     </>
   );
 }

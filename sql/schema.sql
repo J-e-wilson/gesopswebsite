@@ -187,6 +187,7 @@ CREATE TABLE IF NOT EXISTS news_articles (
   slug VARCHAR(255) NOT NULL UNIQUE,
   tag VARCHAR(50) NOT NULL DEFAULT 'Announcement',
   published_date DATE NOT NULL,
+  summary VARCHAR(300) DEFAULT NULL,
   body TEXT DEFAULT NULL,
   external_url VARCHAR(500) DEFAULT NULL,
   sort_order INT NOT NULL DEFAULT 0,

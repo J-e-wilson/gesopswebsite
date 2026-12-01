@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft } from '@phosphor-icons/react';
 import { PageHeader } from '../components/layout/PageHeader';
+import { HelpStrip } from '../components/sections/HelpStrip';
 import { Reveal } from '../components/ui/Reveal';
 import { Container } from '../components/ui/Container';
 import { useApiTable } from '../hooks/useApiTable';
@@ -26,7 +27,7 @@ export default function NewsDetail() {
     return (
       <>
         <PageHeader title="Article not found" description="This news article may have been moved or removed." />
-        <div className="pb-20 text-center">
+        <div className="pb-20 pt-12 text-center">
           <Link to="/news" className="text-sm font-medium text-brand-700 hover:text-brand-800">Back to News</Link>
         </div>
       </>
@@ -38,7 +39,7 @@ export default function NewsDetail() {
   return (
     <>
       <PageHeader title={article.title} description={formatDate(article.published_date)} />
-      <section className="bg-white pb-20 lg:pb-28">
+      <section className="bg-white pb-20 pt-12 lg:pb-28 lg:pt-14">
         <Container size="prose">
           <Reveal>
             <Link
@@ -51,7 +52,7 @@ export default function NewsDetail() {
             {paragraphs.length > 0 ? (
               <div className="space-y-5 border-t-2 border-ink pt-6">
                 {paragraphs.map((p, i) => (
-                  <p key={i} className="text-base leading-relaxed text-gray-600">{p}</p>
+                  <p key={i} className="text-lg leading-relaxed text-gray-700">{p}</p>
                 ))}
               </div>
             ) : (
@@ -66,6 +67,7 @@ export default function NewsDetail() {
           </Reveal>
         </Container>
       </section>
+      <HelpStrip title="Have a question for the Scheme?" body="Our support team can answer your question or pass it on to the right person." />
     </>
   );
 }

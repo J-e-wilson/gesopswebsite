@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/layout/PageHeader';
+import { HelpStrip } from '../components/sections/HelpStrip';
 import { DocumentList } from '../components/sections/DocumentList';
 import { DataBoundary } from '../components/ui/DataBoundary';
 import { DocumentListSkeleton } from '../components/ui/Skeleton';
@@ -29,10 +30,13 @@ export default function MemberEngagementReportsPage() {
               meta: [r.file_size_label, formatDate(r.published_date)].filter(Boolean).join(' · '),
               href: r.file_url || LIVE_PAGE,
               external: !r.file_url,
+              // Every report is a PDF, whether it's attached here yet or still on the live site.
+              kind: 'pdf',
             }))}
           />
         )}
       </DataBoundary>
+      <HelpStrip />
     </>
   );
 }

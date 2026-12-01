@@ -52,6 +52,16 @@ function readPayload(array $fields, array $booleans, array $input): array {
 // id/sort_order/category_id must come back as JSON numbers (the frontend
 // types them as `number`), and is_institution etc. as real true/false (typed
 // `boolean`) instead of a stray "5"/0/1.
+/** A readable reason for the admin form, never the raw driver message. */
+function saveErrorMessage(PDOException $e): string {
+  $msg = $e->getMessage();
+  if (str_contains($msg, 'Duplicate')) return 'A record with these details already exists.';
+  if (str_contains($msg, 'Data too long') && preg_match("/column '([a-z_]+)'/", $msg, $m)) {
+    return 'The ' . str_replace('_', ' ', $m[1]) . ' is too long. Please shorten it and save again.';
+  }
+  return 'Could not save.';
+}
+
 function castRow(array $row, array $booleans): array {
   foreach (['id', 'sort_order', 'category_id'] as $field) {
     if (array_key_exists($field, $row) && $row[$field] !== null) {
@@ -94,7 +104,7 @@ switch ($_SERVER['REQUEST_METHOD']) {
     try {
       $stmt->execute(array_values($payload));
     } catch (PDOException $e) {
-      jsonError(str_contains($e->getMessage(), 'Duplicate') ? 'A record with these details already exists.' : 'Could not save.', 400);
+      jsonError(saveErrorMessage($e), 400);
     }
     jsonResponse(['id' => (int) $pdo->lastInsertId()], 201);
     break;
@@ -115,7 +125,7 @@ switch ($_SERVER['REQUEST_METHOD']) {
     try {
       $stmt->execute([...array_values($payload), $id]);
     } catch (PDOException $e) {
-      jsonError(str_contains($e->getMessage(), 'Duplicate') ? 'A record with these details already exists.' : 'Could not save.', 400);
+      jsonError(saveErrorMessage($e), 400);
     }
     jsonResponse(['ok' => true]);
     break;

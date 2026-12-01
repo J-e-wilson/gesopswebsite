@@ -59,7 +59,7 @@ function resourceConfig(): array {
     ],
     'news' => [
       'table' => 'news_articles',
-      'fields' => ['title', 'slug', 'tag', 'published_date', 'body', 'external_url'],
+      'fields' => ['title', 'slug', 'tag', 'published_date', 'summary', 'body', 'external_url'],
       'order_by' => 'sort_order',
     ],
   ];

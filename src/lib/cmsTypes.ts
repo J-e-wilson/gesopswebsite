@@ -109,6 +109,7 @@ export interface NewsArticleRow {
   slug: string;
   tag: string;
   published_date: string;
+  summary: string | null;
   body: string | null;
   external_url: string | null;
   sort_order: number;

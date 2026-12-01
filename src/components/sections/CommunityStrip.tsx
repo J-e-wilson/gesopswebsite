@@ -23,10 +23,15 @@ export function CommunityStrip() {
   if (photos.length === 0) return null;
 
   return (
-    <section className="pb-24 lg:pb-32">
+    // Own top padding: this section follows either the hero or the
+    // PortalPreview band (photo hero), and must clear both. Bottom padding
+    // stays modest because TrustBar directly below brings its own py-12.
+    <section className="pb-12 pt-24 lg:pb-16 lg:pt-28">
       <Container size="wide">
-        <Reveal className="mb-8 text-center">
-          <p className="text-sm text-gray-500">Serving Ghana Education Service members nationwide, from classrooms to city offices.</p>
+        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
+          <p className="font-display text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-3xl">
+            Serving Ghana Education Service members nationwide, from classrooms to city offices.
+          </p>
         </Reveal>
         {/* Two defenses against the reveal animation getting permanently stuck at
             opacity 0: (1) each StaggerItem is keyed on image_url, not id — the
@@ -51,14 +56,14 @@ export function CommunityStrip() {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="h-40 w-full object-cover transition-transform duration-500 ease-emil-out group-hover:scale-105 group-active:scale-105 sm:h-56"
+                className="h-60 w-full object-cover transition-transform duration-500 ease-emil-out group-hover:scale-105 group-active:scale-105 sm:h-72 lg:h-80"
               />
-              {/* A sized glass chip, not a sweeping gradient scrim, keeps the caption
-                  readable without darkening most of the photo. The caption text is the
-                  same string used as the image's accessible name, so it isn't announced
-                  twice to screen readers (img alt is deliberately empty). */}
-              <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 sm:inset-x-3 sm:bottom-3">
-                <p className="line-clamp-2 rounded-lg bg-black/45 px-2.5 py-1.5 text-xs font-medium leading-snug text-white backdrop-blur-md sm:text-sm">
+              {/* A low gradient scrim keeps the caption readable while leaving the
+                  upper two thirds of the photo untouched. The caption is never
+                  clamped: it's the photo's only description (the img alt is
+                  deliberately empty so screen readers don't hear it twice). */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 pb-3 pt-14 sm:px-4 sm:pb-4 sm:pt-16">
+                <p className="text-xs font-medium leading-snug text-white sm:text-sm">
                   {photo.alt_text}
                 </p>
               </div>

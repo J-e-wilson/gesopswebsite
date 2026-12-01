@@ -8,6 +8,10 @@ export interface Doc {
   href: string;
   /** External link (not a PDF hosted on this site) — gets an arrow-out icon instead of a download icon. */
   external?: boolean;
+  /** What the entry is, which picks the badge. Defaults to 'link' for external
+   * entries and 'pdf' otherwise. A PDF that currently opens on the live site
+   * is still a PDF, so pages that know the file type pass 'pdf' explicitly. */
+  kind?: 'pdf' | 'link';
 }
 
 export interface DocGroup {
@@ -16,9 +20,10 @@ export interface DocGroup {
 }
 
 function DocRow({ doc }: { doc: Doc }) {
-  // External entries point at a live listing page, not a file this site is hosting
-  // directly — the badge shouldn't claim a file type it can't verify.
-  const BadgeIcon = doc.external ? LinkSimple : FilePdf;
+  // The badge says what the thing is; the trailing icon says what clicking does
+  // (download here vs. open elsewhere).
+  const kind = doc.kind ?? (doc.external ? 'link' : 'pdf');
+  const BadgeIcon = kind === 'pdf' ? FilePdf : LinkSimple;
   const ActionIcon = doc.external ? ArrowSquareOut : DownloadSimple;
   return (
     <a
@@ -31,7 +36,7 @@ function DocRow({ doc }: { doc: Doc }) {
         <BadgeIcon size={18} weight="bold" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="truncate font-display text-sm font-semibold text-ink transition-colors duration-150 ease-emil-out group-hover:text-brand-700">{doc.title}</div>
+        <div className="text-pretty font-display text-sm font-semibold text-ink transition-colors duration-150 ease-emil-out group-hover:text-brand-700">{doc.title}</div>
         <div className="mt-0.5 text-xs text-gray-500">{doc.meta}</div>
       </div>
       <ActionIcon
@@ -47,7 +52,7 @@ function DocRow({ doc }: { doc: Doc }) {
 /** Reusable document/download library — used for Annual Reports, Fact Sheets, Forms, Tools, and Member Engagement Reports. */
 export function DocumentList({ groups }: { groups: DocGroup[] }) {
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-white pb-20 pt-14 lg:pb-28 lg:pt-16">
       <Container size="list">
         <StaggerGroup className="space-y-14">
           {groups.map((group) => (

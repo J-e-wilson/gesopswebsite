@@ -8,7 +8,7 @@ export function ChairmanMessage() {
         <Reveal>
           <div className="border-t-2 border-torch-600 pt-6">
             <span className="font-mono text-xs uppercase tracking-[0.1em] text-torch-600">Chairman&rsquo;s Message</span>
-            <div className="mt-6 space-y-5 text-lg leading-relaxed text-gray-600">
+            <div className="mt-6 space-y-5 text-lg leading-relaxed text-gray-700">
               <p>
                 Dear Valued Members and Stakeholders, welcome and thank you for visiting GESOPS&rsquo; website, which is designed to make your online experience simple and convenient.
               </p>

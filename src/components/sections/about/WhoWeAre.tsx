@@ -4,10 +4,10 @@ import { Container } from '../../ui/Container';
 
 export function WhoWeAre() {
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-white pb-20 pt-14 lg:pb-28 lg:pt-16">
       <Container size="table">
         <Reveal className="mx-auto mb-16 max-w-2xl text-center">
-          <p className="text-lg leading-relaxed text-gray-600">
+          <p className="text-lg leading-relaxed text-gray-700">
             The Ghana Education Service Occupational Pension Scheme (GESOPS) is a Tier-2 pension scheme registered and regulated by the National Pensions Regulatory Authority under the Pensions Act, 2008 (Act 766), as amended.
           </p>
         </Reveal>

@@ -10,7 +10,7 @@ export function Skeleton({ className }: { className?: string }) {
 /** Matches PeopleGrid's shape: avatar circle + two text lines, repeated in a grid. */
 export function PeopleGridSkeleton({ count = 6 }: { count?: number }) {
   return (
-    <Container size="wide" className="py-20 lg:py-28">
+    <Container size="wide" className="pb-20 pt-14 lg:pb-28 lg:pt-16">
       <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: count }).map((_, i) => (
           <div key={i} className="flex gap-4">
@@ -30,7 +30,7 @@ export function PeopleGridSkeleton({ count = 6 }: { count?: number }) {
 /** Matches DocumentList's shape: a hairline-divided row per document. */
 export function DocumentListSkeleton({ count = 5 }: { count?: number }) {
   return (
-    <Container size="list" className="py-20 lg:py-28">
+    <Container size="list" className="pb-20 pt-14 lg:pb-28 lg:pt-16">
       <div className="border-t-2 border-ink">
         {Array.from({ length: count }).map((_, i) => (
           <div key={i} className="flex items-center justify-between gap-4 border-b border-gray-100 py-4">
@@ -49,7 +49,7 @@ export function DocumentListSkeleton({ count = 5 }: { count?: number }) {
 /** Matches PastTrustees' table shape. */
 export function TableSkeleton({ rows = 8 }: { rows?: number }) {
   return (
-    <Container size="table" className="py-20 lg:py-28">
+    <Container size="table" className="pb-20 pt-14 lg:pb-28 lg:pt-16">
       <div className="space-y-3 border-t-2 border-ink pt-4">
         {Array.from({ length: rows }).map((_, i) => (
           <Skeleton key={i} className="h-6 w-full" />

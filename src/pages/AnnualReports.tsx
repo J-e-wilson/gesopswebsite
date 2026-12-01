@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/layout/PageHeader';
+import { HelpStrip } from '../components/sections/HelpStrip';
 import { DocumentList } from '../components/sections/DocumentList';
 import { DataBoundary } from '../components/ui/DataBoundary';
 import { DocumentListSkeleton } from '../components/ui/Skeleton';
@@ -28,6 +29,7 @@ export default function AnnualReports() {
           />
         )}
       </DataBoundary>
+      <HelpStrip />
     </>
   );
 }

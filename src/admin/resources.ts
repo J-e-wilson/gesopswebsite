@@ -191,6 +191,7 @@ export const resources: ResourceConfig[] = [
         ],
       },
       { key: 'published_date', label: 'Published date', type: 'date', required: true },
+      { key: 'summary', label: 'Summary', type: 'textarea', help: 'One or two sentences shown under the title in the News list. Keep it under 300 characters.', showInList: false },
       { key: 'body', label: 'Article body', type: 'textarea', help: 'Separate paragraphs with a blank line. Leave empty if this is just a pointer to an external link.', showInList: false },
       { key: 'external_url', label: 'External link', type: 'text', help: 'If set, the article links straight here instead of to its own page on this site.', showInList: false },
     ],

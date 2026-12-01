@@ -46,17 +46,16 @@ export function Header() {
   // The header only has something worth blending into where a hero photo
   // extends behind it — dark enough for white nav text to read. On the
   // homepage that's conditional on the CMS-edited banner actually carrying a
-  // photo; on the contact page, AfuaHero's background image is static and
-  // always there. Everywhere else it's the same solid bar as always.
+  // photo. Everywhere else, including the contact page (whose AfuaHero is a
+  // light split layout, not a full-bleed photo), it's the same solid bar.
   // Reduced-transparency users skip this entirely: matches the `.material`
   // CSS fallback elsewhere, so a header that's meant to vanish never forces
   // itself opaque-with-white-text via that fallback while this logic still
   // thinks it's invisible.
   const isHome = location.pathname === '/';
-  const isContact = location.pathname === '/contact';
   const heroState = useApiSingleton<HeroBanner>('hero-banner.php');
   const homeHeroHasPhoto = heroState.status === 'ready' && Boolean(heroState.data.banner_image_url);
-  const pageHasPhotoHero = isHome ? homeHeroHasPhoto : isContact;
+  const pageHasPhotoHero = isHome && homeHeroHasPhoto;
   const blended = pageHasPhotoHero && !scrolled && !reducedTransparency;
 
   function navLinkClass(href: string) {

@@ -10,30 +10,30 @@ function withOrder(rows) {
 }
 
 const boardMembers = withOrder([
-  { name: 'Chief Mahama Andani', role: 'Chairman, Board of Trustees', bio: 'A strong foundation in education and leadership, with headmaster experience at multiple secondary schools.', is_institution: false },
-  { name: 'Dr. Christian Addai-Poku', role: 'Board Member', bio: 'Over 26 years in the education sector, with union leadership roles and advanced certifications in pension management.', is_institution: false },
-  { name: 'King Ali Awudu', role: 'Board Member', bio: 'Educationist with 15 years’ experience, currently President of the Coalition of Concerned Teachers, Ghana.', is_institution: false },
-  { name: 'Anna Pearl Akiwumi Siriboe', role: 'Board Member', bio: 'A lawyer with over 28 years of experience, currently Chief State Attorney and Director of the Energy Division, Office of the Attorney General.', is_institution: false },
-  { name: 'Richmond Sakyi', role: 'Board Member', bio: 'Administrator with over 10 years of experience in the education industry and teacher unionism.', is_institution: false },
-  { name: 'Herbert Forson Ako', role: 'Board Member', bio: 'Teacher with 19 years’ experience, currently General Secretary of the Coalition of Concerned Teachers, Ghana.', is_institution: false },
-  { name: 'Elvis Prince Biney', role: 'Board Member', bio: 'Educationist with 13 years’ GES experience, serving as District Chairman and National Councilor of GNAT.', is_institution: false },
-  { name: 'Eric Kofi Agbe-Carbonu', role: 'Board Member', bio: 'Educationist with about 26 years of experience, currently National President of NAGRAT.', is_institution: false },
-  { name: 'Thomas Tanko Musah', role: 'Board Member', bio: 'Professional teacher with over 25 years in education and unionism, serving as General Secretary of GNAT.', is_institution: false },
-  { name: 'Isaac Baah', role: 'Board Member', bio: 'Professional teacher with over 23 years of experience, currently Head of Salaries and Compensations at GNAT Headquarters.', is_institution: false },
-  { name: 'Azortibah King James', role: 'Board Member', bio: 'Finance professional with over twenty years’ experience, General Secretary of TEWU.', is_institution: false },
-  { name: 'Matilda Awia Azuimah', role: 'Board Member', bio: 'Legal professional serving as Head of Legal at the Ministry of Education.', is_institution: false },
-  { name: 'Dr. Millicent deGraft-Johnson', role: 'Board Member', bio: 'Economist with over 19 years of experience in economic policy and financial strategy at the Ministry of Finance.', is_institution: false },
-  { name: 'Prof Ernest Kofi Davis', role: 'Board Member', bio: 'Holds a Ph.D. in Mathematics Education, serving as Acting Director-General of Ghana Education Service.', is_institution: false },
-  { name: 'Petra Trust', role: 'Independent Trustee', bio: 'A corporate trustee dedicated to providing top-notch pension services to its clients and customers.', is_institution: true },
+  { name: 'Chief Mahama Andani', role: 'Chairman, Board of Trustees', bio: 'A strong foundation in education and leadership, with headmaster experience at multiple secondary schools.', is_institution: false, photo_url: '/assets/images/board/chief-mahama-andani.webp' },
+  { name: 'Dr. Christian Addai-Poku', role: 'Board Member', bio: 'Over 26 years in the education sector, with union leadership roles and advanced certifications in pension management.', is_institution: false, photo_url: '/assets/images/board/christian-addai-poku.webp' },
+  { name: 'King Ali Awudu', role: 'Board Member', bio: 'Educationist with 15 years’ experience, currently President of the Coalition of Concerned Teachers, Ghana.', is_institution: false, photo_url: '/assets/images/board/king-ali-awudu.webp' },
+  { name: 'Anna Pearl Akiwumi Siriboe', role: 'Board Member', bio: 'A lawyer with over 28 years of experience, currently Chief State Attorney and Director of the Energy Division, Office of the Attorney General.', is_institution: false, photo_url: '/assets/images/board/anna-pearl-akiwumi-siriboe.webp' },
+  { name: 'Richmond Sakyi', role: 'Board Member', bio: 'Administrator with over 10 years of experience in the education industry and teacher unionism.', is_institution: false, photo_url: '/assets/images/board/richmond-sakyi.webp' },
+  { name: 'Herbert Forson Ako', role: 'Board Member', bio: 'Teacher with 19 years’ experience, currently General Secretary of the Coalition of Concerned Teachers, Ghana.', is_institution: false, photo_url: '/assets/images/board/herbert-forson-ako.webp' },
+  { name: 'Elvis Prince Biney', role: 'Board Member', bio: 'Educationist with 13 years’ GES experience, serving as District Chairman and National Councilor of GNAT.', is_institution: false, photo_url: '/assets/images/board/elvis-prince-biney.webp' },
+  { name: 'Eric Kofi Agbe-Carbonu', role: 'Board Member', bio: 'Educationist with about 26 years of experience, currently National President of NAGRAT.', is_institution: false, photo_url: '/assets/images/board/eric-kofi-agbe-carbonu.webp' },
+  { name: 'Thomas Tanko Musah', role: 'Board Member', bio: 'Professional teacher with over 25 years in education and unionism, serving as General Secretary of GNAT.', is_institution: false, photo_url: '/assets/images/board/thomas-tanko-musah.webp' },
+  { name: 'Isaac Baah', role: 'Board Member', bio: 'Professional teacher with over 23 years of experience, currently Head of Salaries and Compensations at GNAT Headquarters.', is_institution: false, photo_url: '/assets/images/board/isaac-baah.webp' },
+  { name: 'Azortibah King James', role: 'Board Member', bio: 'Finance professional with over twenty years’ experience, General Secretary of TEWU.', is_institution: false, photo_url: '/assets/images/board/azortibah-king-james.webp' },
+  { name: 'Matilda Awia Azuimah', role: 'Board Member', bio: 'Legal professional serving as Head of Legal at the Ministry of Education.', is_institution: false, photo_url: '/assets/images/board/matilda-awia-azuimah.webp' },
+  { name: 'Dr. Millicent deGraft-Johnson', role: 'Board Member', bio: 'Economist with over 19 years of experience in economic policy and financial strategy at the Ministry of Finance.', is_institution: false, photo_url: '/assets/images/board/millicent-degraft-johnson.webp' },
+  { name: 'Prof Ernest Kofi Davis', role: 'Board Member', bio: 'Holds a Ph.D. in Mathematics Education, serving as Acting Director-General of Ghana Education Service.', is_institution: false, photo_url: '/assets/images/board/ernest-kofi-davis.webp' },
+  { name: 'Petra Trust', role: 'Independent Trustee', bio: 'A corporate trustee dedicated to providing top-notch pension services to its clients and customers.', is_institution: true, photo_url: null },
 ]);
 
 const managementTeam = withOrder([
-  { name: 'Okyeame Sarfo', role: 'Head of Secretariat', bio: '10 years of experience, 8 in finance and pensions. MBA (University of Ghana), BSc Business Administration (Ashesi University), certified in Investment of Pension Fund Assets.' },
-  { name: 'Kwabena Kyei Okrah', role: 'Head of Operations', bio: 'Close to 10 years in the pensions industry. Holds a Master’s Degree in Communication and a degree in Public Relations.' },
-  { name: 'David Hadjor', role: 'Head of IT', bio: 'Systems analyst with over a decade of IT experience. Master’s in Information and Communication Engineering, BSc Computer Science, CISA certified.' },
-  { name: 'Maxwell Atadja', role: 'Head of Finance', bio: 'Chartered Accountant with over 20 years of experience. BSc and MSc in Accounting and Finance, Executive MBA (GIMPA), MSc in Pensions Management.' },
-  { name: 'Diana Heymann Ruttmern', role: 'Head of Internal Audit & Compliance', bio: 'Chartered Accountant with over 19 years of auditing experience across Ghanaian financial institutions. Executive MBA, certified in Risk Management.' },
-  { name: 'Diana Efakor Soglo', role: 'Head, Investment Monitoring', bio: 'Over 12 years in insurance and pensions, focused on scheme administration and portfolio monitoring. MSc Risk Management, BSc Actuarial Science.' },
+  { name: 'Okyeame Sarfo', role: 'Head of Secretariat', bio: '10 years of experience, 8 in finance and pensions. MBA (University of Ghana), BSc Business Administration (Ashesi University), certified in Investment of Pension Fund Assets.', photo_url: '/assets/images/team/okyeame-sarfo.webp' },
+  { name: 'Kwabena Kyei Okrah', role: 'Head of Operations', bio: 'Close to 10 years in the pensions industry. Holds a Master’s Degree in Communication and a degree in Public Relations.', photo_url: '/assets/images/team/kwabena-kyei-okrah.webp' },
+  { name: 'David Hadjor', role: 'Head of IT', bio: 'Systems analyst with over a decade of IT experience. Master’s in Information and Communication Engineering, BSc Computer Science, CISA certified.', photo_url: '/assets/images/team/david-hadjor.webp' },
+  { name: 'Maxwell Atadja', role: 'Head of Finance', bio: 'Chartered Accountant with over 20 years of experience. BSc and MSc in Accounting and Finance, Executive MBA (GIMPA), MSc in Pensions Management.', photo_url: '/assets/images/team/maxwell-atadja.webp' },
+  { name: 'Diana Heymann Ruttmern', role: 'Head of Internal Audit & Compliance', bio: 'Chartered Accountant with over 19 years of auditing experience across Ghanaian financial institutions. Executive MBA, certified in Risk Management.', photo_url: '/assets/images/team/diana-heymann-ruttmern.webp' },
+  { name: 'Diana Efakor Soglo', role: 'Head, Investment Monitoring', bio: 'Over 12 years in insurance and pensions, focused on scheme administration and portfolio monitoring. MSc Risk Management, BSc Actuarial Science.', photo_url: '/assets/images/team/diana-efakor-soglo.webp' },
 ]);
 
 const serviceCategories = withOrder([

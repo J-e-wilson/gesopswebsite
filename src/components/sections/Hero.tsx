@@ -2,8 +2,8 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Fragment, useRef } from 'react';
 import { LinkButton } from '../ui/Button';
 import { Ribbon } from '../ui/Ribbon';
-import { LaptopMockup } from '../ui/LaptopMockup';
-import { PhoneMockup } from '../ui/PhoneMockup';
+import { DeviceShowcase } from '../ui/DeviceShowcase';
+import { PortalPreview } from './PortalPreview';
 import { Container } from '../ui/Container';
 import { MEMBER_PORTAL_URL } from '../../lib/nav';
 import { useReducedMotionSafe } from '../../hooks/useReducedMotionSafe';
@@ -41,10 +41,9 @@ export function Hero() {
   const banner = state.status === 'ready' ? state.data : FALLBACK;
   const words = buildHeadlineWords(banner.headline, banner.headline_accent);
   // An uploaded banner image is a full-bleed background behind the text
-  // (photo hero), not a replacement for the device mockup below it — those
-  // are two different, mutually exclusive looks for one field: with a photo,
-  // the mockup has nowhere sensible to sit, so it's dropped in favor of the
-  // photo filling that space too.
+  // (photo hero). The devices have nowhere sensible to sit on top of a dark
+  // photo, so with a photo they move out of the hero into PortalPreview,
+  // the light section rendered directly after it.
   const hasPhoto = Boolean(banner.banner_image_url);
 
   // Glow blobs, the background photo, and the mockup drift at different rates
@@ -55,6 +54,7 @@ export function Hero() {
   const photoY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 40]);
 
   return (
+    <>
     <section
       ref={sectionRef}
       className={
@@ -139,34 +139,13 @@ export function Hero() {
 
       {!hasPhoto && (
         <motion.div className="relative mt-16 px-4 sm:mt-20 sm:px-6 lg:px-8" style={{ y: mockupY }}>
-          <motion.div
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ type: 'spring', bounce: 0, duration: 0.6, delay: 0.15 }}
-          >
-            <div className="relative mx-auto w-full max-w-3xl">
-              <LaptopMockup />
-              {/* Phone leans against the laptop's base, from `sm:` up. Below
-                  that, the laptop's own stat cards stack into a single tall
-                  column (LaptopMockup's grid-cols-1), leaving no safe spot
-                  for the phone that doesn't cover real text — and a visitor
-                  on a narrow screen is already living the "phone view"
-                  firsthand, so the pairing isn't needed there. At `sm:`+,
-                  it's sized and positioned to only overlap the chart
-                  (decorative bars) and the frame/hinge below it — never the
-                  stat cards above, which carry actual readable text. */}
-              <motion.div
-                className="absolute right-1 hidden w-[18%] rotate-6 sm:-bottom-28 sm:-right-4 sm:block"
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.9, rotate: 6 }}
-                animate={{ opacity: 1, y: 0, scale: 1, rotate: 6 }}
-                transition={{ type: 'spring', bounce: 0, duration: 0.5, delay: 0.45 }}
-              >
-                <PhoneMockup className="w-full" />
-              </motion.div>
-            </div>
-          </motion.div>
+          <DeviceShowcase />
         </motion.div>
       )}
     </section>
+    {/* With a photo hero the devices don't disappear: they move to their own
+        light section directly below, with the Member Portal context beside them. */}
+    {hasPhoto && <PortalPreview />}
+    </>
   );
 }
