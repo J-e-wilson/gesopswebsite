@@ -2,7 +2,6 @@ import { Fragment } from 'react';
 import { motion } from 'framer-motion';
 import { WhatsappLogo } from '@phosphor-icons/react';
 import { LinkButton } from '../ui/Button';
-import { Ribbon } from '../ui/Ribbon';
 import { Container } from '../ui/Container';
 import { useReducedMotionSafe } from '../../hooks/useReducedMotionSafe';
 import { EASE_OUT } from '../../lib/motion';
@@ -59,10 +58,7 @@ export function AfuaHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE_OUT }}
           >
-            <Ribbon className="inline-flex bg-navy-700 font-mono text-xs uppercase tracking-[0.15em] text-navy-100">
-              GESOPS Contact
-            </Ribbon>
-            <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl">
+            <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl">
               {HEADLINE_WORDS.map((word, i) => (
                 <Fragment key={word}>
                   <span className="inline-block overflow-hidden pb-1 align-bottom">

@@ -26,3 +26,8 @@ if (!defined('DB_PASS')) define('DB_PASS', '');
 // public_html).
 if (!defined('UPLOADS_DIR')) define('UPLOADS_DIR', __DIR__ . '/uploads');
 if (!defined('UPLOADS_URL_BASE')) define('UPLOADS_URL_BASE', '/api/uploads');
+
+// Optional: an inbox that gets an email for every new support ticket (uses
+// PHP's mail(), which cPanel hosting supports out of the box). Leave empty to
+// rely on the admin panel's Support Tickets page alone.
+if (!defined('SUPPORT_NOTIFY_EMAIL')) define('SUPPORT_NOTIFY_EMAIL', '');

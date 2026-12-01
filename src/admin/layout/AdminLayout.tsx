@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { SquaresFour, SignOut, List, Image as ImageIcon } from '@phosphor-icons/react';
+import { SquaresFour, SignOut, List, Image as ImageIcon, Lifebuoy } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { resources } from '../resources';
 import { useAuth } from '../AuthContext';
@@ -31,6 +31,10 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <ImageIcon size={18} weight="bold" />
           Hero Banner
         </NavLink>
+        <NavLink to="/admin/tickets" className={linkClasses} onClick={onNavigate}>
+          <Lifebuoy size={18} weight="bold" />
+          Support Tickets
+        </NavLink>
 
         <div className="my-3 border-t border-gray-100" />
 
@@ -55,7 +59,11 @@ export function AdminLayout() {
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const currentResource = resources.find((r) => location.pathname.startsWith(`/admin/${r.key}`));
-  const pageTitle = location.pathname.startsWith('/admin/hero-banner') ? 'Hero Banner' : (currentResource?.label ?? 'Dashboard');
+  const pageTitle = location.pathname.startsWith('/admin/hero-banner')
+    ? 'Hero Banner'
+    : location.pathname.startsWith('/admin/tickets')
+      ? 'Support Tickets'
+      : (currentResource?.label ?? 'Dashboard');
 
   function openSignOutConfirm() {
     setMobileNavOpen(false);

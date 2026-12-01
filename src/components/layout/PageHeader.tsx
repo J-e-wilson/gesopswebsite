@@ -73,7 +73,7 @@ export function PageHeader({ title, description }: PageHeaderProps) {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(ellipse 60% 75% at 50% 50%, rgba(0, 38, 18, 0.45) 0%, rgba(0, 38, 18, 0.15) 60%, transparent 100%)',
+            'radial-gradient(ellipse 60% 75% at 50% 50%, rgba(8, 36, 24, 0.45) 0%, rgba(8, 36, 24, 0.15) 60%, transparent 100%)',
         }}
         aria-hidden="true"
       />

@@ -58,7 +58,7 @@ export default function News() {
                           />
                         </span>
                       </div>
-                      {excerpt && <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-gray-700">{excerpt}</p>}
+                      {excerpt && <p className="mt-2 max-w-2xl text-base leading-relaxed text-gray-700">{excerpt}</p>}
                       {external && <span className="sr-only"> (opens the full announcement on the GESOPS live site)</span>}
                     </>
                   );

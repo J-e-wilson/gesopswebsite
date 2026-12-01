@@ -14,13 +14,13 @@ export function WhoWeAre() {
 
         <StaggerGroup className="grid gap-10 sm:grid-cols-2 sm:divide-x sm:divide-gray-100">
           <StaggerItem className="border-t-2 border-brand-600 pt-5 sm:border-t-0 sm:pl-0 sm:pr-10">
-            <span className="font-mono text-xs uppercase tracking-[0.1em] text-brand-700">Mission</span>
+            <h2 className="text-sm font-semibold text-brand-700">Our mission</h2>
             <p className="mt-3 font-display text-xl font-semibold leading-snug text-ink">
               To pay benefits to members and their beneficiaries through prudent investment policies, stakeholder involvement and member satisfaction.
             </p>
           </StaggerItem>
           <StaggerItem className="border-t-2 border-navy-700 pt-5 sm:border-t-0 sm:pl-10">
-            <span className="font-mono text-xs uppercase tracking-[0.1em] text-navy-700">Vision</span>
+            <h2 className="text-sm font-semibold text-navy-700">Our vision</h2>
             <p className="mt-3 font-display text-xl font-semibold leading-snug text-ink">
               To be the benchmark scheme for the payment of enhanced lump sum benefits.
             </p>

@@ -5,6 +5,7 @@ import { AdminLayout } from './layout/AdminLayout';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import HeroBannerEditor from './pages/HeroBannerEditor';
+import SupportTickets from './pages/SupportTickets';
 import ResourcePage from './components/ResourcePage';
 
 /** Everything under /admin. Deliberately outside PublicLayout — its own shell, its own auth gate, no site Header/Footer. */
@@ -22,6 +23,7 @@ export function AdminRouter() {
         >
           <Route index element={<Dashboard />} />
           <Route path="hero-banner" element={<HeroBannerEditor />} />
+          <Route path="tickets" element={<SupportTickets />} />
           <Route path=":resourceKey" element={<ResourcePage />} />
         </Route>
       </Routes>
