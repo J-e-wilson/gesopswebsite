@@ -1,131 +1,172 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
-import { EASE_OUT, EASE_IN_OUT } from '../../lib/motion';
-import { useReducedMotionSafe } from '../../hooks/useReducedMotionSafe';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Fragment, useRef } from 'react';
 import { LinkButton } from '../ui/Button';
 import { Ribbon } from '../ui/Ribbon';
-import { PhoenixWing } from '../ui/PhoenixWing';
+import { LaptopMockup } from '../ui/LaptopMockup';
+import { PhoneMockup } from '../ui/PhoneMockup';
+import { Container } from '../ui/Container';
 import { MEMBER_PORTAL_URL } from '../../lib/nav';
+import { useReducedMotionSafe } from '../../hooks/useReducedMotionSafe';
+import { useApiSingleton } from '../../hooks/useApiSingleton';
+import { EASE_OUT } from '../../lib/motion';
+import { buildHeadlineWords } from '../../lib/heroHeadline';
+import type { HeroBanner } from '../../lib/cmsTypes';
 
-const slides = [
-  { src: '/assets/images/carousel/02-students-reading-classroom.jpg', alt: 'Two students reading together in a classroom in the Oti Region of Ghana' },
-  { src: '/assets/images/carousel/01-teacher-assisting-student.jpg', alt: 'A teacher assisting a pupil with schoolwork in a Ghanaian classroom' },
-  { src: '/assets/images/carousel/05-tamale-market.jpg', alt: 'Community members at a busy market in Tamale, Ghana' },
-  { src: '/assets/images/carousel/04-accra-skyline.jpg', alt: 'Modern office skyline in Accra, Ghana' },
-];
-
-const AUTOPLAY_MS = 6000;
-
-const arrowClasses =
-  'hidden lg:flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white ' +
-  'transition-[transform,border-color] duration-150 ease-emil-out hover:border-white/60 active:scale-90 z-10';
+/**
+ * Matches today's real, seeded hero_banner row — used the instant the page
+ * paints, before the CMS fetch resolves, so the hero (the most
+ * performance-sensitive, above-the-fold section on the site) never shows a
+ * loading skeleton or blank flash. In the common case where nothing has been
+ * edited since seeding, the live fetch resolves to the exact same content,
+ * so there's no visible swap at all.
+ */
+const FALLBACK: HeroBanner = {
+  id: 1,
+  ribbon_text: 'Regulated by NPRA · Act 766',
+  headline: 'Securing the retirement of Ghana Education Service staff',
+  headline_accent: 'retirement',
+  subtext: 'GESOPS is your Tier-2 Occupational Pension Scheme, managed professionally and paid promptly for every GES member’s peace of mind.',
+  primary_cta_label: 'Register via USSD',
+  secondary_cta_label: 'Already Registered? Log In',
+  banner_image_url: null,
+  banner_image_alt: null,
+  updated_at: '',
+};
 
 export function Hero() {
   const reduced = useReducedMotionSafe();
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const touchStartX = useRef(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const state = useApiSingleton<HeroBanner>('hero-banner.php');
+  const banner = state.status === 'ready' ? state.data : FALLBACK;
+  const words = buildHeadlineWords(banner.headline, banner.headline_accent);
+  // An uploaded banner image is a full-bleed background behind the text
+  // (photo hero), not a replacement for the device mockup below it — those
+  // are two different, mutually exclusive looks for one field: with a photo,
+  // the mockup has nowhere sensible to sit, so it's dropped in favor of the
+  // photo filling that space too.
+  const hasPhoto = Boolean(banner.banner_image_url);
 
-  useEffect(() => {
-    if (reduced || paused) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), AUTOPLAY_MS);
-    return () => clearInterval(id);
-  }, [reduced, paused]);
-
-  function go(next: number) {
-    setIndex(((next % slides.length) + slides.length) % slides.length);
-  }
+  // Glow blobs, the background photo, and the mockup drift at different rates
+  // as the hero scrolls past — depth cue, not decoration.
+  const blobY1 = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 80]);
+  const blobY2 = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -60]);
+  const mockupY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 48]);
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 40]);
 
   return (
     <section
-      className="relative overflow-hidden bg-brand-950"
-      aria-roledescription="carousel"
-      aria-label="Who GESOPS serves"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      onTouchStart={(e) => {
-        touchStartX.current = e.touches[0].clientX;
-      }}
-      onTouchEnd={(e) => {
-        const dx = e.changedTouches[0].clientX - touchStartX.current;
-        if (Math.abs(dx) > 40) go(index + (dx > 0 ? -1 : 1));
-      }}
+      ref={sectionRef}
+      className={
+        'relative overflow-hidden pb-24 lg:pb-32 ' +
+        // With a photo, the section (and its photo) is pulled up underneath
+        // the sticky header (72px) instead of starting below it, so the
+        // photo reaches the true top of the page and the header's blended
+        // state reveals the real image — not just simulated darkness. The
+        // extra top padding restores the header, ribbon, and headline to
+        // the same on-screen position as the no-photo layout, where the
+        // section starts below the header instead of behind it.
+        (hasPhoto ? '-mt-[72px] pt-[152px] sm:pt-[168px]' : 'pt-20 sm:pt-24 lg:pt-24')
+      }
     >
-      <div className="absolute inset-0">
-        <AnimatePresence initial={false}>
+      {hasPhoto ? (
+        <>
+          {/* Decorative: the surrounding headline/subtext already carry the meaning, so alt="". */}
+          <motion.img
+            src={banner.banner_image_url!}
+            alt=""
+            style={{ y: photoY }}
+            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover"
+            aria-hidden="true"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/70 to-ink/90" aria-hidden="true" />
+        </>
+      ) : (
+        <>
+          {/* Soft color-glow standing in for studio lighting: sharp mockup in front, blurred bloom behind. */}
           <motion.div
-            key={index}
-            className="absolute inset-0"
-            initial={{ opacity: 0, scale: reduced ? 1 : 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0.4 : 1.1, ease: EASE_IN_OUT }}
-          >
-            <img src={slides[index].src} alt={slides[index].alt} className="h-full w-full object-cover" loading="eager" />
-          </motion.div>
-        </AnimatePresence>
-      </div>
+            style={{ y: blobY1 }}
+            className="pointer-events-none absolute left-1/2 top-0 h-[36rem] w-[64rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-brand-200/40 blur-[120px]"
+            aria-hidden="true"
+          />
+          <motion.div
+            style={{ y: blobY2 }}
+            className="pointer-events-none absolute right-0 top-1/3 h-[28rem] w-[28rem] rounded-full bg-torch-200/30 blur-[100px]"
+            aria-hidden="true"
+          />
+        </>
+      )}
 
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-950/70 via-brand-950/50 to-navy-900/60 mix-blend-multiply" />
-      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-brand-950 to-transparent" />
-
-      <PhoenixWing className="pointer-events-none absolute -right-10 bottom-0 h-[85%] w-auto mix-blend-screen text-brand-300/60 lg:right-4" />
-
-      <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-32 sm:px-6 lg:px-8 lg:pb-36 lg:pt-44">
+      <Container size="prose" className="relative text-center">
         <motion.div
-          className="max-w-3xl"
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EASE_OUT }}
         >
-          <Ribbon className="bg-navy-700 font-mono text-xs uppercase tracking-[0.15em] text-navy-100">
-            <span className="h-1.5 w-1.5 rounded-full bg-torch-400" />
-            Regulated by NPRA &middot; Act 766
+          <Ribbon
+            className={`inline-flex font-mono text-xs uppercase tracking-[0.15em] ${hasPhoto ? 'bg-white/15 text-white backdrop-blur-sm' : 'bg-navy-700 text-navy-100'}`}
+          >
+            {banner.ribbon_text}
           </Ribbon>
-          <h1 className="mt-6 font-display text-6xl font-bold leading-[0.95] tracking-tighter text-white sm:text-7xl lg:text-[5.5rem]">
-            Securing the retirement of{' '}
-            <span className="text-torch-300">Ghana Education Service</span> staff
+          <h1
+            className={`mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl ${hasPhoto ? 'text-white' : 'text-ink'}`}
+          >
+            {words.map((word, i) => (
+              <Fragment key={i}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <motion.span
+                    className={`inline-block ${word.accent ? (hasPhoto ? 'text-torch-300' : 'text-torch-600') : ''}`}
+                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: '100%' }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, ease: EASE_OUT, delay: 0.25 + i * 0.04 }}
+                  >
+                    {word.text}
+                  </motion.span>
+                </span>
+                {i < words.length - 1 ? ' ' : ''}
+              </Fragment>
+            ))}
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-brand-100/90">
-            GESOPS is your Tier-2 Occupational Pension Scheme &mdash; managed professionally, paid promptly, and built to give every GES member clarity and confidence about their future.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <LinkButton href="#ussd" size="lg">Register via USSD</LinkButton>
-            <LinkButton href={MEMBER_PORTAL_URL} variant="outline-inverse" size="lg">Member Portal Login</LinkButton>
+          <p className={`mx-auto mt-6 max-w-xl text-lg leading-relaxed ${hasPhoto ? 'text-white/85' : 'text-gray-600'}`}>{banner.subtext}</p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <LinkButton href="#ussd" size="lg">{banner.primary_cta_label}</LinkButton>
+            <LinkButton href={MEMBER_PORTAL_URL} variant={hasPhoto ? 'outline-inverse' : 'outline'} size="lg">
+              {banner.secondary_cta_label}
+            </LinkButton>
           </div>
         </motion.div>
-      </div>
+      </Container>
 
-      <button aria-label="Previous slide" onClick={() => go(index - 1)} className={`absolute left-4 top-1/2 -translate-y-1/2 xl:left-6 ${arrowClasses}`}>
-        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-        </svg>
-      </button>
-      <button aria-label="Next slide" onClick={() => go(index + 1)} className={`absolute right-4 top-1/2 -translate-y-1/2 xl:right-6 ${arrowClasses}`}>
-        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-        </svg>
-      </button>
-
-      <div className="absolute bottom-6 left-4 z-10 flex items-center sm:left-6 lg:left-8">
-        {slides.map((slide, i) => (
-          <button
-            key={slide.src}
-            onClick={() => go(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            className="flex items-center p-3"
+      {!hasPhoto && (
+        <motion.div className="relative mt-16 px-4 sm:mt-20 sm:px-6 lg:px-8" style={{ y: mockupY }}>
+          <motion.div
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.6, delay: 0.15 }}
           >
-            <span
-              className={
-                'h-1.5 rounded-full transition-[width,background-color] duration-300 ease-emil-out ' +
-                (i === index ? 'w-8 bg-white' : 'w-1.5 bg-white/35 hover:bg-white/60')
-              }
-            />
-          </button>
-        ))}
-      </div>
+            <div className="relative mx-auto w-full max-w-3xl">
+              <LaptopMockup />
+              {/* Phone leans against the laptop's base, from `sm:` up. Below
+                  that, the laptop's own stat cards stack into a single tall
+                  column (LaptopMockup's grid-cols-1), leaving no safe spot
+                  for the phone that doesn't cover real text — and a visitor
+                  on a narrow screen is already living the "phone view"
+                  firsthand, so the pairing isn't needed there. At `sm:`+,
+                  it's sized and positioned to only overlap the chart
+                  (decorative bars) and the frame/hinge below it — never the
+                  stat cards above, which carry actual readable text. */}
+              <motion.div
+                className="absolute right-1 hidden w-[18%] rotate-6 sm:-bottom-28 sm:-right-4 sm:block"
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.9, rotate: 6 }}
+                animate={{ opacity: 1, y: 0, scale: 1, rotate: 6 }}
+                transition={{ type: 'spring', bounce: 0, duration: 0.5, delay: 0.45 }}
+              >
+                <PhoneMockup className="w-full" />
+              </motion.div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
     </section>
   );
 }

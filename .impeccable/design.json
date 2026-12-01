@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-01T00:00:00Z",
+  "title": "Design System: GESOPS",
+  "extensions": {
+    "colorMeta": {
+      "crest-green": {
+        "role": "primary",
+        "displayName": "Crest Green",
+        "canonical": "#1b7a45",
+        "tonalRamp": ["#eef9f1", "#d3f0dc", "#a6e0ba", "#6ec994", "#3dab6f", "#228a54", "#1b7a45", "#166339", "#124f2e", "#0f4126", "#082418"]
+      },
+      "crest-green-interactive": {
+        "role": "primary",
+        "displayName": "Crest Green (Interactive)",
+        "canonical": "#166339"
+      },
+      "crest-green-tint": {
+        "role": "primary",
+        "displayName": "Crest Green Tint",
+        "canonical": "#eef9f1"
+      },
+      "crest-green-deep": {
+        "role": "primary",
+        "displayName": "Crest Green Deep",
+        "canonical": "#082418"
+      },
+      "deep-civic-blue": {
+        "role": "secondary",
+        "displayName": "Deep Civic Blue",
+        "canonical": "#1f3e60",
+        "tonalRamp": ["#eef3f9", "#d3e0ef", "#a8c2df", "#7aa2cd", "#4d7eb3", "#33608f", "#274c73", "#1f3e60", "#1a334f", "#152941", "#0d1a2a"]
+      },
+      "civic-blue-strong": {
+        "role": "secondary",
+        "displayName": "Civic Blue Strong",
+        "canonical": "#152941"
+      },
+      "civic-blue-deep": {
+        "role": "secondary",
+        "displayName": "Civic Blue Deep",
+        "canonical": "#0d1a2a"
+      },
+      "torch-purple": {
+        "role": "tertiary",
+        "displayName": "Torch Purple",
+        "canonical": "#622f92",
+        "tonalRamp": ["#f5eefa", "#e6d2f2", "#cca5e5", "#b078d8", "#9354c9", "#7a3ab3", "#622f92", "#4d2574", "#3d1d5c", "#301749"]
+      },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#10201a" },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff" },
+      "neutral-muted": { "role": "neutral", "displayName": "Neutral Muted", "canonical": "#6b7280" },
+      "neutral-border": { "role": "neutral", "displayName": "Neutral Border", "canonical": "#e5e7eb" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline and homepage section headlines." },
+      "headline": { "displayName": "Headline", "purpose": "Interior page titles — one clear heading per page." },
+      "title": { "displayName": "Title", "purpose": "Card and list-item titles: step names, person names, document titles." },
+      "body": { "displayName": "Body", "purpose": "Paragraph copy, informally capped near 65ch." },
+      "label": { "displayName": "Label", "purpose": "Eyebrows, tags, step numbers — always mono, uppercase, brief." }
+    },
+    "shadows": [
+      { "name": "popover", "value": "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)", "purpose": "Nav dropdown panels and other floating menu interiors." },
+      { "name": "floating-chrome", "value": "0 25px 50px -12px rgba(0,0,0,0.25)", "purpose": "Mobile menu drawer and the two device mockups — surfaces meant to read as lifted off the page." },
+      { "name": "scroll-shadow", "value": "0 8px 24px -16px rgba(16,32,26,0.25)", "purpose": "Sticky header, appears only after the page scrolls, replacing a permanent border." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Entrances, hovers, and any non-gesture-driven content fade or reveal." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "On-screen movement and crossfades (e.g. the morphing submit button)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pill-shaped primary CTA. Fill sweeps to Civic Blue Strong from the left on hover via clip-path, not a color fade.",
+      "html": "<button class=\"ds-btn-primary\"><span>Register via USSD</span></button>",
+      "css": ".ds-btn-primary { position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border: none; border-radius: 9999px; padding: 12px 20px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; color: #fff; background: #166339; cursor: pointer; transition: transform 150ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-primary::before { content: ''; position: absolute; inset: 0; background: #152941; clip-path: inset(0 100% 0 0); transition: clip-path 300ms cubic-bezier(0.23,1,0.32,1); z-index: 0; } .ds-btn-primary:hover::before { clip-path: inset(0 0 0 0); } .ds-btn-primary span { position: relative; z-index: 1; } .ds-btn-primary:focus-visible { outline: 2px solid #228a54; outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Pill-shaped secondary action. Fills solid Ink on hover instead of a border-color change.",
+      "html": "<button class=\"ds-btn-outline\">Member Portal Login</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; border: 2px solid #10201a; border-radius: 9999px; padding: 10px 18px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; color: #10201a; background: transparent; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23,1,0.32,1), color 150ms cubic-bezier(0.23,1,0.32,1), transform 150ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-outline:hover { background: #10201a; color: #fff; } .ds-btn-outline:focus-visible { outline: 2px solid #228a54; outline-offset: 2px; } .ds-btn-outline:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form field with a soft focus ring instead of a heavy outline — no scale change, since a field shouldn't move while the user is typing.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Full name\" />",
+      "css": ".ds-input { width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; padding: 10px 14px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; color: #10201a; background: #fff; transition: border-color 150ms cubic-bezier(0.23,1,0.32,1), box-shadow 150ms cubic-bezier(0.23,1,0.32,1); } .ds-input:focus { outline: none; border-color: #228a54; box-shadow: 0 0 0 4px rgba(34,138,84,0.15); }"
+    },
+    {
+      "name": "Nav Dropdown",
+      "kind": "nav",
+      "refersTo": "nav-dropdown",
+      "description": "Origin-aware popover — scales from the trigger's top-left corner over a translucent glass panel.",
+      "html": "<div class=\"ds-nav-dropdown\"><button class=\"ds-nav-trigger\" aria-expanded=\"true\">Corporate<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M19 9l-7 7-7-7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><div class=\"ds-nav-panel\"><a class=\"ds-nav-item\" href=\"#\">About Us</a><a class=\"ds-nav-item\" href=\"#\">Board</a></div></div>",
+      "css": ".ds-nav-dropdown { position: relative; display: inline-block; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; } .ds-nav-trigger { display: flex; align-items: center; gap: 4px; padding: 8px 12px; font-size: 13px; font-weight: 500; color: #4b5563; background: none; border: none; cursor: pointer; } .ds-nav-trigger:hover, .ds-nav-trigger:focus-visible { color: #166339; } .ds-nav-panel { position: absolute; top: 100%; left: 0; margin-top: 8px; width: 224px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.6); background: rgba(255,255,255,0.8); backdrop-filter: blur(20px) saturate(1.8); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1); padding: 8px 0; } .ds-nav-item { display: block; padding: 8px 16px; font-size: 14px; color: #374151; text-decoration: none; } .ds-nav-item:hover, .ds-nav-item:focus-visible { background: #eef9f1; color: #166339; }"
+    },
+    {
+      "name": "Document Row",
+      "kind": "custom",
+      "refersTo": "document-row",
+      "description": "Signature list pattern: a hairline-divided row instead of a card, used across every document library and list page.",
+      "html": "<div class=\"ds-doc-row\"><div><div class=\"ds-doc-title\">Audited Financial Report (2025)</div><div class=\"ds-doc-meta\">PDF, 2.54 MB &middot; Jul 17, 2026</div></div><svg class=\"ds-doc-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div>",
+      "css": ".ds-doc-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; cursor: pointer; } .ds-doc-title { font-size: 14px; font-weight: 600; color: #10201a; transition: color 150ms cubic-bezier(0.23,1,0.32,1); } .ds-doc-meta { margin-top: 2px; font-size: 12px; color: #6b7280; } .ds-doc-icon { color: #9ca3af; transition: color 150ms cubic-bezier(0.23,1,0.32,1); } .ds-doc-row:hover .ds-doc-title, .ds-doc-row:hover .ds-doc-icon { color: #166339; }"
+    },
+    {
+      "name": "Initials Avatar",
+      "kind": "custom",
+      "refersTo": "avatar-initials",
+      "description": "Generated initials avatar, tricolor-tinted by a hash of the name — used wherever no real photo exists, in place of a broken image or a fabricated photo of a real person.",
+      "html": "<div class=\"ds-avatar\">JW</div>",
+      "css": ".ds-avatar { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 9999px; background: #d3f0dc; color: #166339; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 600; font-size: 16px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Civic Institution",
+    "overview": "GESOPS reads as heraldic, official trust made visual — every color, icon, and structural device traces back to the crest itself (the green ring, the phoenix, the book, the mortarboard ribbon, the torch, the gear). This is calm and credible by design: an unhurried, government-grade site that never tips into bureaucratic clutter or, at the other extreme, startup gloss. It is built for people entrusting their retirement funds to a regulated institution, not for people being sold something.\n\nComponents are quiet and documentary. They recede so the real content — real board members, real financial figures, real document titles — stays the visual focus. The system deliberately avoids fabricating what it can't verify: where real data doesn't exist (district representatives, some report URLs), the design ships an honest empty state or a link to the source rather than an invented card that looks complete.",
+    "keyCharacteristics": [
+      "One system typeface for everything; hierarchy comes from weight, size, and leading, never a second font.",
+      "Flat-by-default surfaces, separated by hairline rules instead of boxed, shadowed cards.",
+      "A tricolor identity (green / navy / purple) sampled directly from the crest, not chosen freely.",
+      "Motion that is restrained, physical, and always has a prefers-reduced-motion fallback — never decoration for its own sake."
+    ],
+    "rules": [
+      { "name": "The One Primary Rule", "body": "Crest Green (and its interactive-contrast shade) carries the identity. Deep Civic Blue and Torch Purple are supporting and accent colors respectively — never swapped in as if they were interchangeable brand colors.", "section": "colors" },
+      { "name": "The Torch Is Rare Rule", "body": "Torch Purple appears at most once or twice per screen — a single accent word, a single dot in a sequence, a single icon tint. If it's covering more than a small fraction of any surface, it's being misused.", "section": "colors" },
+      { "name": "The One Voice Rule", "body": "Headings and body share a single system font family. Hierarchy comes from weight/size/leading, never a second typeface swapped in for 'creative' contrast.", "section": "typography" },
+      { "name": "The Mono Label Rule", "body": "Monospace type is reserved for short, uppercase, data-like labels — tags, step numbers, eyebrows. It never carries body copy, and eyebrows are capped at roughly one per three sections so the mono voice stays a signal, not wallpaper.", "section": "typography" },
+      { "name": "The Earned Shadow Rule", "body": "A shadow only appears on a surface that is literally floating above content — a popover, a drawer, the header once scrolled, a device mockup. A card sitting flush in the page flow stays flat and separated by a border, not a shadow.", "section": "elevation" },
+      { "name": "The Pill or Circle Rule", "body": "Interactive and iconographic elements are either fully rounded or a soft 8-12px corner — nothing in between on those. A button, avatar, or badge with a 'medium' radius is a mistake, not a variant.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do keep one system font family for everything; build hierarchy from weight/size/leading alone.",
+      "Do use border-t-2 hairline dividers as the default way to separate list/grid items before reaching for a card-plus-shadow.",
+      "Do reserve monospace type for short, uppercase labels, tags, and numbers — never body copy — and cap eyebrow usage to roughly one per three sections.",
+      "Do respect prefers-reduced-motion and prefers-reduced-transparency on every animated or glass surface with a real static/opaque fallback, not just a shortened duration.",
+      "Do ship an honest empty state, or a link to the live source, when real content isn't available — never a plausible-looking fabrication."
+    ],
+    "donts": [
+      "Don't add a box-shadow to a surface that isn't literally floating above content — flat-by-default is the point, not a placeholder waiting for polish.",
+      "Don't mix in a second typeface for emphasis — use italic or bold of the same display family instead.",
+      "Don't reach for Torch Purple as a background wash or default accent — it's a scarce, specific color tied to the crest's torch, not a generic 'third brand color.'",
+      "Don't use en/em dashes or a repeating three-equal-column layout in new sections — established copy and layout conventions across the existing pages."
+    ]
+  }
+}

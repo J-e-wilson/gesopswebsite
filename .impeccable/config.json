@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font-size",
+        "value": "10px",
+        "createdAt": "2026-09-01T16:22:21.058Z",
+        "reason": "LaptopMockup.tsx: mobile-only size inside a miniaturized decorative device illustration (not real interface text), steps up to sm:text-sm at the sm breakpoint"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "9px",
+        "createdAt": "2026-09-01T16:22:36.413Z",
+        "reason": "LaptopMockup.tsx: mobile-only stat-label size inside a miniaturized decorative device illustration (not real interface text), steps up to sm:text-xs at the sm breakpoint"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "13px",
+        "createdAt": "2026-09-01T16:23:13.947Z",
+        "reason": "Consistent, intentional dense-nav text (Header links, phone number, NavDropdown trigger) — documented as its own component-level typography role in DESIGN.md Components > Navigation"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "8px",
+        "createdAt": "2026-09-02T15:40:44.776Z",
+        "reason": "Ussd.tsx: micro-text inside the decorative feature-phone mockup illustration (status bar, OK button label) — not real interface text"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "10.5px",
+        "createdAt": "2026-09-02T15:40:44.929Z",
+        "reason": "Ussd.tsx: phone screen menu text inside the decorative feature-phone mockup illustration"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "6px",
+        "createdAt": "2026-09-02T15:40:45.104Z",
+        "reason": "Ussd.tsx: keypad letter labels (ABC/DEF/...) inside the decorative feature-phone mockup illustration"
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Reveal } from '../ui/Reveal';
 import { StaggerGroup, StaggerItem } from '../ui/StaggerGrid';
+import { Container } from '../ui/Container';
 
 const steps = [
   { n: '01', title: 'You join GES', body: "You're automatically enrolled as a Tier-2 member from your first day of service.", rule: 'border-brand-600', stroke: '#1b7a45' },
@@ -11,11 +12,14 @@ const steps = [
 
 export function JourneySteps() {
   return (
-    <section className="overflow-hidden bg-white py-28 lg:py-36">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden pb-28 pt-16 lg:pb-36 lg:pt-20">
+      <div
+        className="pointer-events-none absolute right-0 top-0 h-[30rem] w-[30rem] translate-x-1/3 -translate-y-1/3 rounded-full bg-brand-50 blur-[130px]"
+        aria-hidden="true"
+      />
+      <Container size="wide">
         <Reveal className="mb-20 max-w-2xl">
-          <span className="font-mono text-xs uppercase tracking-[0.15em] text-brand-700">[ The Purpose of GESOPS ]</span>
-          <h2 className="mt-4 font-display text-5xl font-bold tracking-tighter text-ink sm:text-6xl">Your career, growing into your retirement</h2>
+          <h2 className="font-display text-5xl font-bold tracking-tighter text-ink sm:text-6xl">Your career, growing into your retirement</h2>
           <p className="mt-5 text-lg text-gray-500">Every contribution you make today is invested and tracked, so it&rsquo;s ready when you need it most.</p>
         </Reveal>
 
@@ -33,7 +37,7 @@ export function JourneySteps() {
             </StaggerItem>
           ))}
         </StaggerGroup>
-      </div>
+      </Container>
     </section>
   );
 }

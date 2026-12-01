@@ -1,16 +1,32 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { Phone, EnvelopeSimple, MapPin } from '@phosphor-icons/react';
 import { Reveal } from '../ui/Reveal';
 import { Button } from '../ui/Button';
-import { FieldLabel, Input, Select, Textarea } from '../ui/Field';
+import { Container } from '../ui/Container';
+import { FieldLabel, FieldHint, FieldError, Input, Select, Textarea, fieldErrorClass } from '../ui/Field';
 import { EASE_OUT } from '../../lib/motion';
 
 type Status = 'idle' | 'submitting' | 'success';
 
+type FieldErrors = Partial<Record<'name' | 'staffId' | 'message', string>>;
+
+/** Pure validation, independent of the native `required` attribute — this is
+ * what actually blocks submission and drives the inline, GESOPS-voiced error
+ * copy, rather than leaving a bad submit to the browser's generic bubble. */
+function validate(form: HTMLFormElement): FieldErrors {
+  const data = new FormData(form);
+  const errors: FieldErrors = {};
+  if (!String(data.get('name') ?? '').trim()) errors.name = 'Enter your full name.';
+  if (!String(data.get('staffId') ?? '').trim()) errors.staffId = 'Enter your staff ID or SSNIT number so we can find your record.';
+  if (!String(data.get('message') ?? '').trim()) errors.message = 'Let us know what you need help with.';
+  return errors;
+}
+
 const contactItems = [
-  { href: 'tel:+233596921135', title: '059 692 1135', subtitle: 'Mon – Fri, 09:00 – 17:00' },
-  { href: 'mailto:enquiries@gespensions.com.gh', title: 'enquiries@gespensions.com.gh', subtitle: 'We respond within 1 business day' },
+  { Icon: Phone, href: 'tel:+233596921135', title: '059 692 1135', subtitle: 'Mon-Fri, 09:00-17:00' },
+  { Icon: EnvelopeSimple, href: 'mailto:enquiries@gespensions.com.gh', title: 'enquiries@gespensions.com.gh', subtitle: 'We respond within 1 business day' },
 ];
 
 /**
@@ -73,11 +89,15 @@ function SubmitButton({ status }: { status: Status }) {
 export function Support() {
   const [status, setStatus] = useState<Status>('idle');
   const [reference, setReference] = useState('');
+  const [errors, setErrors] = useState<FieldErrors>({});
   const formRef = useRef<HTMLFormElement>(null);
 
-  function handleSubmit(e: FormEvent) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status !== 'idle') return;
+    const nextErrors = validate(e.currentTarget);
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
     setStatus('submitting');
     window.setTimeout(() => {
       setReference(`GSP-${Math.floor(100000 + Math.random() * 900000)}`);
@@ -85,30 +105,42 @@ export function Support() {
     }, 900);
   }
 
+  /** Clears a field's error the moment it has content again, so the message
+   * doesn't linger and nag once the user has actually fixed it. */
+  function clearErrorIfFilled(field: keyof FieldErrors, value: string) {
+    if (errors[field] && value.trim()) setErrors((prev) => ({ ...prev, [field]: undefined }));
+  }
+
   function reset() {
     formRef.current?.reset();
+    setErrors({});
     setStatus('idle');
   }
 
   return (
     <section id="support" className="bg-brand-950 py-28 lg:py-36">
-      <div className="mx-auto grid max-w-7xl items-start gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <Container size="wide" className="grid items-start gap-16 lg:grid-cols-2">
         <Reveal>
-          <span className="font-mono text-xs uppercase tracking-[0.15em] text-brand-300">[ We&rsquo;re Here to Help ]</span>
-          <h2 className="mb-5 mt-4 font-display text-5xl font-bold tracking-tighter text-white sm:text-6xl">Talk to our support team</h2>
+          <h2 className="mb-5 font-display text-5xl font-bold tracking-[-0.02em] text-white sm:text-6xl">Talk to our support team</h2>
           <p className="mb-10 text-lg leading-relaxed text-brand-200">
-            Whether it&rsquo;s a question about your statement, a claim in progress, or general enquiries &mdash; reach us directly or raise a ticket for tracked support.
+            Whether it&rsquo;s a question about your statement, a claim in progress, or a general enquiry, reach us directly or raise a ticket for tracked support.
           </p>
           <div className="space-y-5 border-t-2 border-white/20 pt-6">
             {contactItems.map((item) => (
-              <a key={item.title} href={item.href} className="block transition-colors duration-150 ease-emil-out">
-                <div className="font-medium text-white group-hover:text-brand-200">{item.title}</div>
-                <div className="mt-0.5 text-xs text-brand-300">{item.subtitle}</div>
+              <a key={item.title} href={item.href} className="group flex items-start gap-3 transition-colors duration-150 ease-emil-out">
+                <item.Icon size={18} weight="bold" className="mt-0.5 shrink-0 text-brand-400 transition-colors duration-150 ease-emil-out group-hover:text-brand-200" aria-hidden="true" />
+                <div>
+                  <div className="font-medium text-white group-hover:text-brand-200">{item.title}</div>
+                  <div className="mt-0.5 text-xs text-brand-300">{item.subtitle}</div>
+                </div>
               </a>
             ))}
-            <div>
-              <div className="font-medium text-white">GESOPS Trust Building</div>
-              <div className="mt-0.5 text-xs text-brand-300">1B Sixth Circular Rd, Cantonments, Accra</div>
+            <div className="flex items-start gap-3">
+              <MapPin size={18} weight="bold" className="mt-0.5 shrink-0 text-brand-400" aria-hidden="true" />
+              <div>
+                <div className="font-medium text-white">GESOPS Trust Building</div>
+                <div className="mt-0.5 text-xs text-brand-300">1B Sixth Circular Rd, Cantonments, Accra</div>
+              </div>
             </div>
           </div>
         </Reveal>
@@ -120,15 +152,39 @@ export function Support() {
                 <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: EASE_OUT }}>
                   <h3 className="mb-1 font-display text-lg font-bold text-brand-950">Raise a Support Ticket</h3>
                   <p className="mb-5 text-sm text-gray-500">Get a tracked reference number for your enquiry or claim.</p>
-                  <form ref={formRef} className="space-y-4" onSubmit={handleSubmit}>
+                  <form ref={formRef} className="space-y-4" noValidate onSubmit={handleSubmit}>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <FieldLabel htmlFor="full-name">Full Name</FieldLabel>
-                        <Input id="full-name" name="name" type="text" autoComplete="name" required />
+                        <Input
+                          id="full-name"
+                          name="name"
+                          type="text"
+                          autoComplete="name"
+                          aria-invalid={Boolean(errors.name)}
+                          aria-describedby={errors.name ? 'full-name-error' : undefined}
+                          className={fieldErrorClass(Boolean(errors.name))}
+                          onChange={(e) => clearErrorIfFilled('name', e.target.value)}
+                        />
+                        {errors.name && <FieldError id="full-name-error">{errors.name}</FieldError>}
                       </div>
                       <div>
                         <FieldLabel htmlFor="staff-id">Staff ID / SSNIT No.</FieldLabel>
-                        <Input id="staff-id" name="staffId" type="text" autoComplete="off" />
+                        <Input
+                          id="staff-id"
+                          name="staffId"
+                          type="text"
+                          autoComplete="off"
+                          aria-invalid={Boolean(errors.staffId)}
+                          aria-describedby="staff-id-hint"
+                          className={fieldErrorClass(Boolean(errors.staffId))}
+                          onChange={(e) => clearErrorIfFilled('staffId', e.target.value)}
+                        />
+                        {errors.staffId ? (
+                          <FieldError id="staff-id-hint">{errors.staffId}</FieldError>
+                        ) : (
+                          <FieldHint id="staff-id-hint">Helps us find your record quickly.</FieldHint>
+                        )}
                       </div>
                     </div>
                     <div>
@@ -142,7 +198,16 @@ export function Support() {
                     </div>
                     <div>
                       <FieldLabel htmlFor="message">Message</FieldLabel>
-                      <Textarea id="message" name="message" rows={3} required />
+                      <Textarea
+                        id="message"
+                        name="message"
+                        rows={3}
+                        aria-invalid={Boolean(errors.message)}
+                        aria-describedby={errors.message ? 'message-error' : undefined}
+                        className={fieldErrorClass(Boolean(errors.message))}
+                        onChange={(e) => clearErrorIfFilled('message', e.target.value)}
+                      />
+                      {errors.message && <FieldError id="message-error">{errors.message}</FieldError>}
                     </div>
                     <SubmitButton status={status} />
                   </form>
@@ -150,6 +215,8 @@ export function Support() {
               ) : (
                 <motion.div
                   key="success"
+                  role="status"
+                  aria-live="polite"
                   className="py-6 text-center"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -176,7 +243,7 @@ export function Support() {
             </AnimatePresence>
           </div>
         </Reveal>
-      </div>
+      </Container>
     </section>
   );
 }

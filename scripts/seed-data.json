@@ -1,0 +1,666 @@
+{
+  "hero_banner": {
+    "ribbon_text": "Regulated by NPRA · Act 766",
+    "headline": "Securing the retirement of Ghana Education Service staff",
+    "headline_accent": "retirement",
+    "subtext": "GESOPS is your Tier-2 Occupational Pension Scheme, managed professionally and paid promptly for every GES member’s peace of mind.",
+    "primary_cta_label": "Register via USSD",
+    "secondary_cta_label": "Already Registered? Log In",
+    "banner_image_url": null,
+    "banner_image_alt": null
+  },
+  "carousel_slides": [
+    {
+      "image_url": "/assets/images/carousel/02-students-reading-classroom.jpg",
+      "alt_text": "Two students reading together in a classroom in the Oti Region of Ghana",
+      "sort_order": 0
+    },
+    {
+      "image_url": "/assets/images/carousel/01-teacher-assisting-student.jpg",
+      "alt_text": "A teacher assisting a pupil with schoolwork in a Ghanaian classroom",
+      "sort_order": 1
+    },
+    {
+      "image_url": "/assets/images/carousel/05-tamale-market.jpg",
+      "alt_text": "Community members at a busy market in Tamale, Ghana",
+      "sort_order": 2
+    },
+    {
+      "image_url": "/assets/images/carousel/04-accra-skyline.jpg",
+      "alt_text": "Modern office skyline in Accra, Ghana",
+      "sort_order": 3
+    }
+  ],
+  "board_members": [
+    {
+      "name": "Chief Mahama Andani",
+      "role": "Chairman, Board of Trustees",
+      "bio": "A strong foundation in education and leadership, with headmaster experience at multiple secondary schools.",
+      "is_institution": false,
+      "sort_order": 0
+    },
+    {
+      "name": "Dr. Christian Addai-Poku",
+      "role": "Board Member",
+      "bio": "Over 26 years in the education sector, with union leadership roles and advanced certifications in pension management.",
+      "is_institution": false,
+      "sort_order": 1
+    },
+    {
+      "name": "King Ali Awudu",
+      "role": "Board Member",
+      "bio": "Educationist with 15 years’ experience, currently President of the Coalition of Concerned Teachers, Ghana.",
+      "is_institution": false,
+      "sort_order": 2
+    },
+    {
+      "name": "Anna Pearl Akiwumi Siriboe",
+      "role": "Board Member",
+      "bio": "A lawyer with over 28 years of experience, currently Chief State Attorney and Director of the Energy Division, Office of the Attorney General.",
+      "is_institution": false,
+      "sort_order": 3
+    },
+    {
+      "name": "Richmond Sakyi",
+      "role": "Board Member",
+      "bio": "Administrator with over 10 years of experience in the education industry and teacher unionism.",
+      "is_institution": false,
+      "sort_order": 4
+    },
+    {
+      "name": "Herbert Forson Ako",
+      "role": "Board Member",
+      "bio": "Teacher with 19 years’ experience, currently General Secretary of the Coalition of Concerned Teachers, Ghana.",
+      "is_institution": false,
+      "sort_order": 5
+    },
+    {
+      "name": "Elvis Prince Biney",
+      "role": "Board Member",
+      "bio": "Educationist with 13 years’ GES experience, serving as District Chairman and National Councilor of GNAT.",
+      "is_institution": false,
+      "sort_order": 6
+    },
+    {
+      "name": "Eric Kofi Agbe-Carbonu",
+      "role": "Board Member",
+      "bio": "Educationist with about 26 years of experience, currently National President of NAGRAT.",
+      "is_institution": false,
+      "sort_order": 7
+    },
+    {
+      "name": "Thomas Tanko Musah",
+      "role": "Board Member",
+      "bio": "Professional teacher with over 25 years in education and unionism, serving as General Secretary of GNAT.",
+      "is_institution": false,
+      "sort_order": 8
+    },
+    {
+      "name": "Isaac Baah",
+      "role": "Board Member",
+      "bio": "Professional teacher with over 23 years of experience, currently Head of Salaries and Compensations at GNAT Headquarters.",
+      "is_institution": false,
+      "sort_order": 9
+    },
+    {
+      "name": "Azortibah King James",
+      "role": "Board Member",
+      "bio": "Finance professional with over twenty years’ experience, General Secretary of TEWU.",
+      "is_institution": false,
+      "sort_order": 10
+    },
+    {
+      "name": "Matilda Awia Azuimah",
+      "role": "Board Member",
+      "bio": "Legal professional serving as Head of Legal at the Ministry of Education.",
+      "is_institution": false,
+      "sort_order": 11
+    },
+    {
+      "name": "Dr. Millicent deGraft-Johnson",
+      "role": "Board Member",
+      "bio": "Economist with over 19 years of experience in economic policy and financial strategy at the Ministry of Finance.",
+      "is_institution": false,
+      "sort_order": 12
+    },
+    {
+      "name": "Prof Ernest Kofi Davis",
+      "role": "Board Member",
+      "bio": "Holds a Ph.D. in Mathematics Education, serving as Acting Director-General of Ghana Education Service.",
+      "is_institution": false,
+      "sort_order": 13
+    },
+    {
+      "name": "Petra Trust",
+      "role": "Independent Trustee",
+      "bio": "A corporate trustee dedicated to providing top-notch pension services to its clients and customers.",
+      "is_institution": true,
+      "sort_order": 14
+    }
+  ],
+  "management_team": [
+    {
+      "name": "Okyeame Sarfo",
+      "role": "Head of Secretariat",
+      "bio": "10 years of experience, 8 in finance and pensions. MBA (University of Ghana), BSc Business Administration (Ashesi University), certified in Investment of Pension Fund Assets.",
+      "sort_order": 0
+    },
+    {
+      "name": "Kwabena Kyei Okrah",
+      "role": "Head of Operations",
+      "bio": "Close to 10 years in the pensions industry. Holds a Master’s Degree in Communication and a degree in Public Relations.",
+      "sort_order": 1
+    },
+    {
+      "name": "David Hadjor",
+      "role": "Head of IT",
+      "bio": "Systems analyst with over a decade of IT experience. Master’s in Information and Communication Engineering, BSc Computer Science, CISA certified.",
+      "sort_order": 2
+    },
+    {
+      "name": "Maxwell Atadja",
+      "role": "Head of Finance",
+      "bio": "Chartered Accountant with over 20 years of experience. BSc and MSc in Accounting and Finance, Executive MBA (GIMPA), MSc in Pensions Management.",
+      "sort_order": 3
+    },
+    {
+      "name": "Diana Heymann Ruttmern",
+      "role": "Head of Internal Audit & Compliance",
+      "bio": "Chartered Accountant with over 19 years of auditing experience across Ghanaian financial institutions. Executive MBA, certified in Risk Management.",
+      "sort_order": 4
+    },
+    {
+      "name": "Diana Efakor Soglo",
+      "role": "Head, Investment Monitoring",
+      "bio": "Over 12 years in insurance and pensions, focused on scheme administration and portfolio monitoring. MSc Risk Management, BSc Actuarial Science.",
+      "sort_order": 5
+    }
+  ],
+  "service_categories": [
+    {
+      "label": "Fund Managers",
+      "description": "Advise the Board of Trustees on how and where to invest pension funds and assets in accordance with the National Pensions Act, 2008 (Act 766).",
+      "providers": [
+        "IC Asset Managers",
+        "InvestCorp Asset Management Ltd",
+        "WAICA Re Capital Limited"
+      ],
+      "sort_order": 0
+    },
+    {
+      "label": "Custodian",
+      "description": "Holds pension fund assets in trust for members and settles transactions related to the administration of pension fund investments, including the collection of dividends.",
+      "providers": [
+        "Universal Merchant Bank Limited"
+      ],
+      "sort_order": 1
+    },
+    {
+      "label": "Administrator",
+      "description": "Processes data in accordance with regulatory compliance from the Custodian, Fund Managers, and the Controller and Accountant General’s Department, ensuring members receive accurate and timely information.",
+      "providers": [
+        "Apex Trustee Limited"
+      ],
+      "sort_order": 2
+    }
+  ],
+  "district_representatives": [
+    {
+      "zone_name": "Zone One",
+      "sort_order": 0
+    },
+    {
+      "zone_name": "Zone Two",
+      "sort_order": 1
+    },
+    {
+      "zone_name": "Zone Three",
+      "sort_order": 2
+    },
+    {
+      "zone_name": "Zone Four",
+      "sort_order": 3
+    }
+  ],
+  "past_trustees": [
+    {
+      "name": "Nathaniel Otoo",
+      "role": "Chairman",
+      "appointed": "Jan 2018",
+      "exited": "May 2025",
+      "sort_order": 0
+    },
+    {
+      "name": "Mustapha Iddrisu",
+      "role": "Chairman",
+      "appointed": "2016",
+      "exited": "Jan 2018",
+      "sort_order": 1
+    },
+    {
+      "name": "Seth Oduro Boadu",
+      "role": "Member",
+      "appointed": "Feb 2016",
+      "exited": "Mar 2019",
+      "sort_order": 2
+    },
+    {
+      "name": "Godfred Sepenu",
+      "role": "Member",
+      "appointed": "Feb 2016",
+      "exited": "Apr 2021",
+      "sort_order": 3
+    },
+    {
+      "name": "Abena Gyamera",
+      "role": "Member",
+      "appointed": "Feb 2016",
+      "exited": "Jul 2021",
+      "sort_order": 4
+    },
+    {
+      "name": "David Ofori Acheampong",
+      "role": "Member",
+      "appointed": "Feb 2016",
+      "exited": "Jul 2021",
+      "sort_order": 5
+    },
+    {
+      "name": "Kwamena Ahenakwa-Quarshie",
+      "role": "Member",
+      "appointed": "Feb 2016",
+      "exited": "Jul 2021",
+      "sort_order": 6
+    },
+    {
+      "name": "Alexander Kwaku Agyei-Frimpong",
+      "role": "Member",
+      "appointed": "Feb 2016",
+      "exited": "Jul 2022",
+      "sort_order": 7
+    },
+    {
+      "name": "Augustine Saakuur-Karbo",
+      "role": "Member",
+      "appointed": "Sep 2016",
+      "exited": "Apr 2021",
+      "sort_order": 8
+    },
+    {
+      "name": "Enoch H Cobbina",
+      "role": "Member",
+      "appointed": "Jan 2018",
+      "exited": "Mar 2019",
+      "sort_order": 9
+    },
+    {
+      "name": "Anthony Boateng",
+      "role": "Member",
+      "appointed": "Jan 2018",
+      "exited": "Aug 2022",
+      "sort_order": 10
+    },
+    {
+      "name": "Wilhelmina Asamoah",
+      "role": "Member",
+      "appointed": "Apr 2019",
+      "exited": "Mar 2023",
+      "sort_order": 11
+    },
+    {
+      "name": "Mark Yaw Dankyira Korankye",
+      "role": "Member",
+      "appointed": "May 2021",
+      "exited": "Feb 2025",
+      "sort_order": 12
+    },
+    {
+      "name": "Kwasi Opoku-Amankwa",
+      "role": "Member",
+      "appointed": "Sep 2022",
+      "exited": "Mar 2023",
+      "sort_order": 13
+    },
+    {
+      "name": "Eric Nkansah",
+      "role": "Member",
+      "appointed": "Mar 2023",
+      "exited": "Feb 2025",
+      "sort_order": 14
+    },
+    {
+      "name": "Sampson Akligoh",
+      "role": "Member",
+      "appointed": "Jan 2018",
+      "exited": "Apr 2025",
+      "sort_order": 15
+    },
+    {
+      "name": "Daniel Dweteh-Agyare",
+      "role": "Member",
+      "appointed": "Mar 2023",
+      "exited": "May 2025",
+      "sort_order": 16
+    }
+  ],
+  "annual_reports": [
+    {
+      "title": "Audited Financial Report (2025)",
+      "group_label": "2020 - 2025",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/ghana-education-service-occupational-pension-scheme-audited-financial-report-2025/",
+      "file_size_label": "PDF, 2.54 MB",
+      "published_date": "2026-07-17",
+      "sort_order": 0
+    },
+    {
+      "title": "Audited Financial Report (2024)",
+      "group_label": "2020 - 2025",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/ghana-education-service-occupational-pension-scheme-audited-financial-report-2024/",
+      "file_size_label": "PDF, 4.48 MB",
+      "published_date": "2025-06-24",
+      "sort_order": 1
+    },
+    {
+      "title": "Audited Financial Report (2023)",
+      "group_label": "2020 - 2025",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/ghana-education-service-occupational-pension-scheme-audited-financial-report-2023/",
+      "file_size_label": "PDF, 1.44 MB",
+      "published_date": "2024-07-03",
+      "sort_order": 2
+    },
+    {
+      "title": "Audited Financial Report (2022)",
+      "group_label": "2020 - 2025",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/ghana-education-service-occupational-pension-scheme-audited-financial-report-2022/",
+      "file_size_label": "PDF, 918.92 KB",
+      "published_date": "2023-07-10",
+      "sort_order": 3
+    },
+    {
+      "title": "Audited Financial Report (2021)",
+      "group_label": "2020 - 2025",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/ghana-education-service-occupational-pension-scheme-audited-financial-report-2021/",
+      "file_size_label": "PDF, 10.94 MB",
+      "published_date": "2022-09-15",
+      "sort_order": 4
+    },
+    {
+      "title": "Audited Financial Report (2020)",
+      "group_label": "2016 - 2020",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/ghana-education-service-occupational-pension-scheme-audited-financial-report-2020/",
+      "file_size_label": "PDF, 9.26 MB",
+      "published_date": "2022-09-15",
+      "sort_order": 5
+    },
+    {
+      "title": "Audited Financial Report (2019)",
+      "group_label": "2016 - 2020",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/ghana-education-service-occupational-pension-scheme-audited-financial-report-2019/",
+      "file_size_label": "PDF, 74.38 MB",
+      "published_date": "2022-09-15",
+      "sort_order": 6
+    },
+    {
+      "title": "Audited Financial Report (2018)",
+      "group_label": "2016 - 2020",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/ghana-education-service-occupational-pension-scheme-audited-financial-report-2018/",
+      "file_size_label": "PDF, 12.70 MB",
+      "published_date": "2022-09-15",
+      "sort_order": 7
+    },
+    {
+      "title": "Audited Financial Report (2016-2017)",
+      "group_label": "2016 - 2020",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/ghana-education-service-occupational-pension-scheme-audited-financial-report-2016-2017/",
+      "file_size_label": "PDF, 6.99 MB",
+      "published_date": "2022-09-15",
+      "sort_order": 8
+    }
+  ],
+  "member_engagement_reports": [
+    {
+      "title": "Western and Western-North Region",
+      "group_label": "2025",
+      "file_size_label": "PDF, 651.47 KB",
+      "published_date": "2025-06-20",
+      "sort_order": 0
+    },
+    {
+      "title": "Northern, Savannah and North East Region",
+      "group_label": "2025",
+      "file_size_label": "PDF, 366.40 KB",
+      "published_date": "2025-06-10",
+      "sort_order": 1
+    },
+    {
+      "title": "Bono, Bono East and Ahafo Region",
+      "group_label": "2024",
+      "file_size_label": "PDF, 338.04 KB",
+      "published_date": "2024-11-08",
+      "sort_order": 2
+    },
+    {
+      "title": "Central Region",
+      "group_label": "2024",
+      "file_size_label": "PDF, 322.57 KB",
+      "published_date": "2024-11-08",
+      "sort_order": 3
+    },
+    {
+      "title": "Central Region (June)",
+      "group_label": "2024",
+      "file_size_label": "PDF, 321.19 KB",
+      "published_date": "2024-06-26",
+      "sort_order": 4
+    },
+    {
+      "title": "Ashanti Region",
+      "group_label": "2024",
+      "file_size_label": "PDF, 340.42 KB",
+      "published_date": "2024-04-22",
+      "sort_order": 5
+    },
+    {
+      "title": "Upper East Region",
+      "group_label": "2023",
+      "file_size_label": "PDF, 290.79 KB",
+      "published_date": "2023-12-07",
+      "sort_order": 6
+    },
+    {
+      "title": "Western and Western North Regions",
+      "group_label": "2023",
+      "file_size_label": "PDF, 306.53 KB",
+      "published_date": "2023-12-07",
+      "sort_order": 7
+    },
+    {
+      "title": "Volta and Oti Regions",
+      "group_label": "2023",
+      "file_size_label": "PDF, 308.19 KB",
+      "published_date": "2023-09-12",
+      "sort_order": 8
+    },
+    {
+      "title": "Northern, Savannah and North East Region",
+      "group_label": "2023",
+      "file_size_label": "PDF, 306.46 KB",
+      "published_date": "2023-07-27",
+      "sort_order": 9
+    },
+    {
+      "title": "Upper West Region",
+      "group_label": "2023",
+      "file_size_label": "PDF, 300.25 KB",
+      "published_date": "2023-06-01",
+      "sort_order": 10
+    },
+    {
+      "title": "Eastern Region",
+      "group_label": "2022",
+      "file_size_label": "PDF, 319.93 KB",
+      "published_date": "2023-06-01",
+      "sort_order": 11
+    },
+    {
+      "title": "Greater Accra Region",
+      "group_label": "2022",
+      "file_size_label": "PDF, 382.30 KB",
+      "published_date": "2022-12-07",
+      "sort_order": 12
+    },
+    {
+      "title": "Central Region",
+      "group_label": "2022",
+      "file_size_label": "PDF, 331.23 KB",
+      "published_date": "2022-12-07",
+      "sort_order": 13
+    },
+    {
+      "title": "Ashanti Region",
+      "group_label": "2022",
+      "file_size_label": "PDF, 318.77 KB",
+      "published_date": "2022-09-15",
+      "sort_order": 14
+    },
+    {
+      "title": "Bono, Ahafo and Bono East Regions",
+      "group_label": "2022",
+      "file_size_label": "PDF, 336.33 KB",
+      "published_date": "2022-09-15",
+      "sort_order": 15
+    },
+    {
+      "title": "Western & Western North, Upper West, Oti & Volta, Northern/Savannah/North-East, Greater Accra and Eastern Regions, plus a National Summary Report",
+      "group_label": "2021",
+      "file_size_label": "PDF archive",
+      "published_date": "2022-05-01",
+      "sort_order": 16
+    }
+  ],
+  "forms": [
+    {
+      "title": "Retirement Withdrawal Form",
+      "group_label": "Member Forms",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/gesops-retirement-withdrawal-form/",
+      "file_size_label": "PDF, 324.71 KB",
+      "sort_order": 0
+    },
+    {
+      "title": "Beneficiary Withdrawal Form",
+      "group_label": "Member Forms",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/gesops-beneficiary-withdrawal-form/",
+      "file_size_label": "PDF, 351.05 KB",
+      "sort_order": 1
+    },
+    {
+      "title": "Contributor Enrolment Form-1",
+      "group_label": "Member Forms",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/gesops-contributor-enrolment-form-1/",
+      "file_size_label": "PDF, 638.12 KB",
+      "sort_order": 2
+    },
+    {
+      "title": "Contributor Enrolment Forms-2",
+      "group_label": "Member Forms",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/gesops-contributor-enrolment-forms-2/",
+      "file_size_label": "PDF, 293.87 KB",
+      "sort_order": 3
+    },
+    {
+      "title": "Beneficiary Update Form",
+      "group_label": "Member Forms",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/gesops-beneficiary-update-form/",
+      "file_size_label": "PDF, 448.81 KB",
+      "sort_order": 4
+    },
+    {
+      "title": "Account Maintenance Form",
+      "group_label": "Member Forms",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/gesops-account-maintenance-form/",
+      "file_size_label": "PDF, 275.64 KB",
+      "sort_order": 5
+    },
+    {
+      "title": "Porting Form",
+      "group_label": "Member Forms",
+      "file_url": "https://www.gespensions.com.gh/bfd_download/gesops-porting-form/",
+      "file_size_label": "PDF, 271.10 KB",
+      "sort_order": 6
+    }
+  ],
+  "news_articles": [
+    {
+      "title": "GESOPS: Member Data Collection Exercise",
+      "published_date": "2024-04-22",
+      "slug": "gesops-member-data-collection-exercise",
+      "tag": "Announcement",
+      "body": "",
+      "external_url": "https://www.gespensions.com.gh/news/",
+      "sort_order": 0
+    },
+    {
+      "title": "GES Occupational Pensions Scheme (GESOPS) holds maiden Stakeholders Meeting",
+      "published_date": "2023-11-14",
+      "slug": "ges-occupational-pensions-scheme-gesops-holds-maiden-stakeholders-meeting",
+      "tag": "Announcement",
+      "body": "",
+      "external_url": "https://www.gespensions.com.gh/news/",
+      "sort_order": 1
+    },
+    {
+      "title": "GESOPS Scholarship Opportunities",
+      "published_date": "2022-09-20",
+      "slug": "gesops-scholarship-opportunities",
+      "tag": "Announcement",
+      "body": "",
+      "external_url": "https://www.gespensions.com.gh/news/",
+      "sort_order": 2
+    },
+    {
+      "title": "Changes in the Pensions Law, PNDC 247 to Act 766 as Amended in 2014 (Act 833)",
+      "published_date": "2022-03-25",
+      "slug": "changes-in-the-pensions-law-pndc-247-to-act-766-as-amended-in-2014-act-833",
+      "tag": "Announcement",
+      "body": "",
+      "external_url": "https://www.gespensions.com.gh/news/",
+      "sort_order": 3
+    },
+    {
+      "title": "Mandatory Tier 1 and Tier 2 Newsletter, GESOPS",
+      "published_date": "2021-03-11",
+      "slug": "mandatory-tier-1-and-tier-2-newsletter-gesops",
+      "tag": "Announcement",
+      "body": "",
+      "external_url": "https://www.gespensions.com.gh/news/",
+      "sort_order": 4
+    },
+    {
+      "title": "GESOPS Commences Tier-2 Retirement Payments",
+      "published_date": "2020-07-05",
+      "slug": "gesops-commences-tier-2-retirement-payments",
+      "tag": "Announcement",
+      "body": "",
+      "external_url": "https://www.gespensions.com.gh/news/",
+      "sort_order": 5
+    },
+    {
+      "title": "NPRA",
+      "published_date": "2020-06-30",
+      "slug": "npra",
+      "tag": "Announcement",
+      "body": "",
+      "external_url": "https://www.gespensions.com.gh/news/",
+      "sort_order": 6
+    },
+    {
+      "title": "SSNIT",
+      "published_date": "2020-06-30",
+      "slug": "ssnit",
+      "tag": "Announcement",
+      "body": "",
+      "external_url": "https://www.gespensions.com.gh/news/",
+      "sort_order": 7
+    }
+  ]
+}

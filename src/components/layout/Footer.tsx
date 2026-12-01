@@ -1,64 +1,134 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FacebookLogo, YoutubeLogo, MapPin, Phone, EnvelopeSimple } from '@phosphor-icons/react';
+import { LegalModal } from '../legal/LegalModal';
+import { Container } from '../ui/Container';
+import { termsOfUse, privacyPolicy } from '../../data/legalContent';
+import { corporateLinks, resourceLinks, mediaLinks } from '../../lib/nav';
+import type { NavLink } from '../../lib/nav';
+
 const linkClasses = 'transition-colors duration-150 ease-emil-out hover:text-white';
 
+/** Driven by the same corporateLinks/resourceLinks the header's own dropdowns
+ * use — one source of truth, so the footer can never drift out of sync with
+ * what's actually in the nav (it previously hand-duplicated a stale, partial
+ * copy of both lists, including a dead "National Pensions Act" label for
+ * what the header correctly calls "Tools"). */
+function FooterLinkList({ title, items }: { title: string; items: NavLink[] }) {
+  return (
+    <div>
+      <h2 className="mb-4 font-display text-sm font-semibold text-white">{title}</h2>
+      <ul className="space-y-2.5 text-sm">
+        {items.map((item) => (
+          <li key={item.label}>
+            {item.external ? (
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClasses}>
+                {item.label}
+              </a>
+            ) : (
+              <Link to={item.href} className={linkClasses}>
+                {item.label}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Footer() {
+  const [openKey, setOpenKey] = useState<'terms' | 'privacy' | null>(null);
+  // Keeps the last-open doc rendered during the close animation instead of
+  // swapping to null mid-fade, which would blank the content before it exits.
+  const [displayedDoc, setDisplayedDoc] = useState(termsOfUse);
+  useEffect(() => {
+    if (openKey) setDisplayedDoc(openKey === 'terms' ? termsOfUse : privacyPolicy);
+  }, [openKey]);
+
+  // Real, verified destinations only — same URLs the header's own Media
+  // dropdown links to. No Instagram: unlike Facebook/YouTube, it was never
+  // confirmed, so the old placeholder icon pointed nowhere ("#").
+  const facebook = mediaLinks.find((l) => l.label === 'Gallery');
+  const youtube = mediaLinks.find((l) => l.label === 'Videos');
+
   return (
     <footer className="bg-brand-950 text-brand-200">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      {/* Full tricolor identity, otherwise absent from the site — a thin closing note, not a loud banner. */}
+      <div className="h-[3px] bg-gradient-to-r from-brand-500 via-navy-500 to-torch-500" aria-hidden="true" />
+      <Container size="wide" className="grid gap-10 py-20 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white p-2">
-              <img src="/assets/images/gesops-logo.png" alt="GESOPS - GES Occupational Pension Scheme" className="h-full w-full object-contain" loading="lazy" />
-            </div>
-            <span className="font-display font-bold text-white">GESOPS</span>
-          </div>
-          <p className="text-sm leading-relaxed text-brand-300">
+          <Link to="/" className="flex items-center gap-3">
+            <img src="/assets/images/gesops-logo.png" alt="GESOPS - GES Occupational Pension Scheme" className="h-14 w-14 shrink-0 rounded-full bg-white object-cover" loading="lazy" />
+            <span className="font-display text-lg font-bold text-white">GESOPS Trust</span>
+          </Link>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-brand-300">
             The Ghana Education Service Occupational Pension Scheme is a Tier-2 pension scheme registered and regulated by the National Pensions Regulatory Authority under the Pensions Act, 2008 (Act 766), as amended.
           </p>
-        </div>
-        <div>
-          <h4 className="mb-4 font-display text-sm font-semibold text-white">Corporate</h4>
-          <ul className="space-y-2.5 text-sm">
-            <li><a href="#" className={linkClasses}>About Us</a></li>
-            <li><a href="#" className={linkClasses}>Board</a></li>
-            <li><a href="#" className={linkClasses}>District Representatives</a></li>
-            <li><a href="#" className={linkClasses}>Forms</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="mb-4 font-display text-sm font-semibold text-white">Resources</h4>
-          <ul className="space-y-2.5 text-sm">
-            <li><a href="#calculator" className={linkClasses}>Understand Your Benefits</a></li>
-            <li><a href="#" className={linkClasses}>Annual Reports</a></li>
-            <li><a href="#" className={linkClasses}>Fact Sheets</a></li>
-            <li><a href="#" className={linkClasses}>National Pensions Act</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="mb-4 font-display text-sm font-semibold text-white">Contact</h4>
-          <ul className="space-y-2.5 text-sm text-brand-300">
-            <li>GESOPS Trust Building, 1B Sixth Circular Rd, Cantonments, Accra</li>
-            <li><a href="tel:+233596921135" className={linkClasses}>059 692 1135</a></li>
-            <li><a href="mailto:enquiries@gespensions.com.gh" className={linkClasses}>enquiries@gespensions.com.gh</a></li>
-          </ul>
-          <div className="mt-4 flex items-center gap-3">
-            <a href="#" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors duration-150 ease-emil-out hover:bg-brand-600 hover:text-white" aria-label="Facebook">
-              <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z" /></svg>
-            </a>
-            <a href="#" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors duration-150 ease-emil-out hover:bg-brand-600 hover:text-white" aria-label="Instagram">
-              <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c2.7 0 3.05.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.5.5.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43.05 1.07.06 1.42.06 4.12s-.01 3.05-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 01-1.15 1.76 4.9 4.9 0 01-1.76 1.15c-.64.25-1.37.42-2.43.47-1.07.05-1.42.06-4.12.06s-3.05-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 01-1.76-1.15 4.9 4.9 0 01-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.05 2 14.7 2 12s.01-3.05.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 015.44.54c.64-.25 1.37-.42 2.43-.47C8.95.02 9.3.01 12 .01V2z" /></svg>
-            </a>
+          <div className="mt-6 flex items-center gap-3">
+            {facebook && (
+              <a
+                href={facebook.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors duration-150 ease-emil-out hover:bg-brand-600 hover:text-white"
+                aria-label="GESOPS on Facebook"
+              >
+                <FacebookLogo size={17} weight="fill" />
+              </a>
+            )}
+            {youtube && (
+              <a
+                href={youtube.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors duration-150 ease-emil-out hover:bg-brand-600 hover:text-white"
+                aria-label="GESOPS on YouTube"
+              >
+                <YoutubeLogo size={17} weight="fill" />
+              </a>
+            )}
           </div>
         </div>
-      </div>
+
+        <FooterLinkList title="Corporate" items={corporateLinks} />
+        <FooterLinkList title="Resources" items={resourceLinks} />
+
+        <div>
+          <h2 className="mb-4 font-display text-sm font-semibold text-white">Contact</h2>
+          <ul className="space-y-3 text-sm text-brand-300">
+            <li className="flex items-start gap-2.5">
+              <MapPin size={16} weight="bold" className="mt-0.5 shrink-0 text-brand-400" aria-hidden="true" />
+              <a href="https://maps.app.goo.gl/6E4txPdd43NhgXQP6" target="_blank" rel="noopener noreferrer" className={linkClasses}>
+                GESOPS Trust Building, 1B Sixth Circular Rd, Cantonments, Accra
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Phone size={16} weight="bold" className="shrink-0 text-brand-400" aria-hidden="true" />
+              <a href="tel:+233596921135" className={linkClasses}>059 692 1135</a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <EnvelopeSimple size={16} weight="bold" className="shrink-0 text-brand-400" aria-hidden="true" />
+              <a href="mailto:enquiries@gespensions.com.gh" className={linkClasses}>enquiries@gespensions.com.gh</a>
+            </li>
+          </ul>
+        </div>
+      </Container>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-brand-400 sm:flex-row sm:px-6 lg:px-8">
+        <Container size="wide" className="flex flex-col items-center justify-between gap-3 py-5 text-xs text-brand-400 sm:flex-row">
           <span>&copy; {new Date().getFullYear()} GESOPS. All Rights Reserved.</span>
           <div className="flex items-center gap-5">
-            <a href="#" className="transition-colors duration-150 ease-emil-out hover:text-brand-200">Privacy Policy</a>
-            <a href="#" className="transition-colors duration-150 ease-emil-out hover:text-brand-200">Terms of Use</a>
+            <button type="button" onClick={() => setOpenKey('privacy')} className="transition-colors duration-150 ease-emil-out hover:text-brand-200">
+              Privacy Policy
+            </button>
+            <button type="button" onClick={() => setOpenKey('terms')} className="transition-colors duration-150 ease-emil-out hover:text-brand-200">
+              Terms of Use
+            </button>
           </div>
-        </div>
+        </Container>
       </div>
+
+      <LegalModal open={openKey !== null} onClose={() => setOpenKey(null)} doc={displayedDoc} />
     </footer>
   );
 }
