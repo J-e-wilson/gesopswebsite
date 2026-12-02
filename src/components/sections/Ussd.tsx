@@ -23,8 +23,7 @@ export function Ussd() {
       <div className="pointer-events-none absolute right-0 top-1/2 h-[36rem] w-[36rem] -translate-y-1/2 translate-x-1/3 rounded-full bg-torch-600/20 blur-3xl" />
       <Container size="wide" className="grid items-center gap-16 lg:grid-cols-2">
         <Reveal>
-          <span className="font-mono text-xs uppercase tracking-[0.15em] text-navy-300">[ No Smartphone? No Problem ]</span>
-          <h2 className="mb-5 mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">Register &amp; check your balance via USSD</h2>
+          <h2 className="mb-5 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">Register &amp; check your balance via USSD</h2>
           <p className="mb-10 text-lg leading-relaxed text-navy-200/80">
             Dial our short code on any mobile phone to register as a member, check your contribution balance, or request a statement. No internet connection required.
           </p>

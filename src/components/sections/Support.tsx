@@ -7,6 +7,7 @@ import { Button } from '../ui/Button';
 import { Container } from '../ui/Container';
 import { FieldLabel, FieldHint, FieldError, Input, Select, Textarea, fieldErrorClass } from '../ui/Field';
 import { EASE_OUT } from '../../lib/motion';
+import { api } from '../../lib/api';
 
 type Status = 'idle' | 'submitting' | 'success';
 
@@ -92,17 +93,34 @@ export function Support() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const formRef = useRef<HTMLFormElement>(null);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  /** Saves a real ticket through api/tickets.php; the reference shown on
+   * success is the one stored in the database and listed in the admin panel. */
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status !== 'idle') return;
-    const nextErrors = validate(e.currentTarget);
+    const form = e.currentTarget;
+    const nextErrors = validate(form);
     setErrors(nextErrors);
+    setSubmitError(null);
     if (Object.keys(nextErrors).length > 0) return;
+    const data = new FormData(form);
     setStatus('submitting');
-    window.setTimeout(() => {
-      setReference(`GSP-${Math.floor(100000 + Math.random() * 900000)}`);
+    try {
+      const res = await api.post<{ reference: string }>('tickets.php', {
+        full_name: String(data.get('name') ?? '').trim(),
+        staff_id: String(data.get('staffId') ?? '').trim(),
+        enquiry_type: String(data.get('topic') ?? ''),
+        message: String(data.get('message') ?? '').trim(),
+        website: String(data.get('website') ?? ''),
+      });
+      setReference(res.reference);
       setStatus('success');
-    }, 900);
+    } catch (err) {
+      setSubmitError((err as Error).message || 'We couldn’t submit your ticket. Please try again.');
+      setStatus('idle');
+    }
   }
 
   /** Clears a field's error the moment it has content again, so the message
@@ -114,6 +132,7 @@ export function Support() {
   function reset() {
     formRef.current?.reset();
     setErrors({});
+    setSubmitError(null);
     setStatus('idle');
   }
 
@@ -152,7 +171,7 @@ export function Support() {
                 <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: EASE_OUT }}>
                   <h3 className="mb-1 font-display text-lg font-bold text-brand-950">Raise a Support Ticket</h3>
                   <p className="mb-5 text-sm text-gray-500">Get a tracked reference number for your enquiry or claim.</p>
-                  <form ref={formRef} className="space-y-4" noValidate onSubmit={handleSubmit}>
+                  <form ref={formRef} className="relative space-y-4" noValidate onSubmit={handleSubmit}>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <FieldLabel htmlFor="full-name">Full Name</FieldLabel>
@@ -209,6 +228,17 @@ export function Support() {
                       />
                       {errors.message && <FieldError id="message-error">{errors.message}</FieldError>}
                     </div>
+                    {/* Honeypot: hidden from people and assistive tech, filled only by bots. */}
+                    <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                      <label htmlFor="website">Website</label>
+                      <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                    </div>
+                    {submitError && (
+                      <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800">
+                        {submitError} You can also call us on{' '}
+                        <a href="tel:+233596921135" className="font-semibold underline underline-offset-2">059 692 1135</a>.
+                      </div>
+                    )}
                     <SubmitButton status={status} />
                   </form>
                 </motion.div>
@@ -230,7 +260,10 @@ export function Support() {
                   </div>
                   <h3 className="font-display text-lg font-bold text-brand-950">Ticket Received</h3>
                   <p className="mt-1 text-sm text-gray-500">Your reference number is</p>
-                  <p className="mt-1 font-display text-2xl font-bold tracking-wide text-brand-700">{reference}</p>
+                  <p className="mt-1 select-all font-display text-2xl font-bold tracking-wide text-brand-700">{reference}</p>
+                  <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-gray-500">
+                    Keep this number. Quote it if you call or email us about this request.
+                  </p>
                   <button
                     type="button"
                     onClick={reset}

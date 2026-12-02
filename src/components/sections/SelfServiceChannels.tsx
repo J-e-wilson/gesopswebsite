@@ -65,7 +65,7 @@ export function SelfServiceChannels() {
       <Container size="wide">
         <Reveal className="mb-12 text-center">
           <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-[-0.018em] text-ink sm:text-4xl">Three ways to self-serve</h2>
-          <p className="mx-auto mt-3 max-w-xl text-gray-600">Most requests don&rsquo;t need a ticket — check your balance or reach us directly through any of these.</p>
+          <p className="mx-auto mt-3 max-w-xl text-gray-600">Most requests don&rsquo;t need a ticket. Check your balance or reach us directly through any of these.</p>
         </Reveal>
 
         <StaggerGroup className="grid grid-cols-1 gap-8 sm:grid-cols-3">
@@ -105,7 +105,7 @@ export function SelfServiceChannels() {
               </a>
               {channel.key === 'ussd' && (
                 <p role="status" aria-live="polite" className="mt-1 text-xs text-gray-500">
-                  {copied ? 'Copied — dial this from your phone.' : null}
+                  {copied ? 'Copied. Dial this from your phone.' : null}
                 </p>
               )}
             </StaggerItem>

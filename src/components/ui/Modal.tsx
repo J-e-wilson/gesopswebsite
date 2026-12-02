@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
-import { EASE_OUT, SPRING_UI } from '../../lib/motion';
+import { EASE_OUT, SPRING_SHEET_IN, SPRING_UI } from '../../lib/motion';
 import { useReducedMotionSafe } from '../../hooks/useReducedMotionSafe';
 
 // Cast: `inert` isn't in React's DOM attribute typings yet, but is a real,
@@ -15,20 +15,41 @@ interface ModalProps {
   onClose: () => void;
   title: string;
   children: ReactNode;
+  /**
+   * `default`: titled header bar above padded, scrolling content (forms,
+   * confirmations, legal text). `bare`: no header bar; the title is kept for
+   * screen readers only, a floating close button sits top-right, and the
+   * children own the whole panel edge to edge (e.g. a profile with a photo).
+   */
+  variant?: 'default' | 'bare';
+  /** Panel width on larger screens. */
+  size?: 'md' | 'lg';
+}
+
+const isPhone = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches;
+
+function CloseIcon() {
+  return (
+    <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  );
 }
 
 /**
- * Generic centered dialog — dimming scrim + a card that springs in (the user
- * directly triggered this), fades out quickly on close. Contains focus the
- * same way MobileMenu does: focus moves in on open, Tab wraps inside the
- * panel, Escape and the backdrop both close and hand focus back to whatever
- * opened it.
+ * Shared dialog: a softly blurred scrim and a card that springs in (the user
+ * directly triggered this) and fades out quickly. On phones it is a bottom
+ * sheet that rises from the screen edge, with a grab handle; from `sm` up a
+ * centred card. Contains focus the same way MobileMenu does: focus moves in
+ * on open, Tab wraps inside the panel, Escape and the backdrop both close and
+ * hand focus back to whatever opened it.
  */
-export function Modal({ open, onClose, title, children }: ModalProps) {
+export function Modal({ open, onClose, title, children, variant = 'default', size = 'md' }: ModalProps) {
   const reduced = useReducedMotionSafe();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
+  const sheet = open && isPhone();
 
   useEffect(() => {
     if (!open) return;
@@ -72,12 +93,20 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
     };
   }, [open, onClose]);
 
+  const initial = reduced ? { opacity: 0 } : sheet ? { opacity: 1, y: '100%' } : { opacity: 0, scale: 0.96, y: 12 };
+  const enter = reduced ? { duration: 0.2, ease: EASE_OUT } : sheet ? SPRING_SHEET_IN : SPRING_UI;
+  const exit = reduced
+    ? { opacity: 0 }
+    : sheet
+      ? { y: '100%', transition: { duration: 0.22, ease: EASE_OUT } }
+      : { opacity: 0, scale: 0.98, transition: { duration: 0.15, ease: EASE_OUT } };
+
   return createPortal(
     <AnimatePresence>
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 z-[80] bg-brand-950/50"
+            className="fixed inset-0 z-[80] bg-brand-950/55 backdrop-blur-[3px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -85,7 +114,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
             aria-hidden="true"
           />
           <div
-            className="fixed inset-0 z-[90] flex items-center justify-center p-4"
+            className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6"
             onClick={(e) => {
               if (e.target === e.currentTarget) onClose();
             }}
@@ -95,30 +124,57 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
               role="dialog"
               aria-modal="true"
               aria-labelledby="modal-title"
-              className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl"
-              initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0, transition: reduced ? { duration: 0.2, ease: EASE_OUT } : SPRING_UI }}
-              exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98, transition: { duration: 0.15, ease: EASE_OUT } }}
+              className={`relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl ring-1 ring-ink/5 sm:max-h-[85vh] sm:rounded-2xl ${
+                size === 'lg' ? 'sm:max-w-4xl' : 'sm:max-w-2xl'
+              }`}
+              initial={initial}
+              animate={{ opacity: 1, scale: 1, y: 0, transition: enter }}
+              exit={exit}
             >
-              <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-5 py-4 sm:px-6">
-                <h2 id="modal-title" className="font-display text-lg font-bold text-ink">
-                  {title}
-                </h2>
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  onClick={onClose}
-                  className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-gray-500 transition-[transform,background-color] duration-150 ease-emil-out active:scale-[0.94] hover:bg-gray-100"
-                  aria-label="Close"
-                >
-                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
+              {/* Grab handle: the cue that this is a sheet on phones. */}
+              <div className="flex shrink-0 justify-center pb-1 pt-2.5 sm:hidden" aria-hidden="true">
+                <span className="h-1 w-10 rounded-full bg-gray-300" />
               </div>
-              <div tabIndex={0} className="overflow-y-auto px-5 py-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 sm:px-6 sm:py-6">
-                {children}
-              </div>
+
+              {variant === 'default' ? (
+                <>
+                  <div className="flex shrink-0 items-center justify-between gap-4 border-b border-gray-100 px-5 py-3.5 sm:px-6 sm:py-4">
+                    <h2 id="modal-title" className="font-display text-lg font-bold tracking-tight text-ink">
+                      {title}
+                    </h2>
+                    <button
+                      ref={closeButtonRef}
+                      type="button"
+                      onClick={onClose}
+                      className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition-[transform,background-color,color] duration-150 ease-emil-out hover:bg-gray-100 hover:text-ink active:scale-[0.94]"
+                      aria-label="Close"
+                    >
+                      <CloseIcon />
+                    </button>
+                  </div>
+                  <div tabIndex={0} className="overflow-y-auto px-5 py-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 sm:px-6 sm:py-6">
+                    {children}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 id="modal-title" className="sr-only">
+                    {title}
+                  </h2>
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
+                    onClick={onClose}
+                    className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm ring-1 ring-ink/10 backdrop-blur transition-[transform,background-color] duration-150 ease-emil-out hover:bg-white active:scale-[0.94] sm:right-4 sm:top-4"
+                    aria-label="Close"
+                  >
+                    <CloseIcon />
+                  </button>
+                  <div tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none">
+                    {children}
+                  </div>
+                </>
+              )}
             </motion.div>
           </div>
         </>

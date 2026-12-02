@@ -2,12 +2,13 @@ import { Reveal } from '../../ui/Reveal';
 import { StaggerGroup, StaggerItem } from '../../ui/StaggerGrid';
 import { Container } from '../../ui/Container';
 
+// Not a sequence, so no step numbers: each objective stands on its own.
 const objectives = [
-  { text: 'To take effective custody of member contributions.', tint: 'text-brand-700' },
-  { text: 'To prudently invest scheme funds.', tint: 'text-navy-700' },
-  { text: 'To provide relevant information on member contributions.', tint: 'text-torch-600' },
-  { text: 'To promptly pay benefits to members.', tint: 'text-brand-700' },
-  { text: 'To leverage technology to provide enhanced services to members.', tint: 'text-navy-700' },
+  'To take effective custody of member contributions.',
+  'To prudently invest scheme funds.',
+  'To provide relevant information on member contributions.',
+  'To promptly pay benefits to members.',
+  'To leverage technology to provide enhanced services to members.',
 ];
 
 export function Objectives() {
@@ -19,10 +20,9 @@ export function Objectives() {
         </Reveal>
 
         <StaggerGroup className="divide-y divide-gray-200 border-t-2 border-ink">
-          {objectives.map((objective, i) => (
-            <StaggerItem key={objective.text} className="flex items-baseline gap-6 py-6">
-              <span className={`font-mono text-sm ${objective.tint}`}>{String(i + 1).padStart(2, '0')}</span>
-              <p className="font-display text-lg font-medium text-ink sm:text-xl">{objective.text}</p>
+          {objectives.map((objective) => (
+            <StaggerItem key={objective} className="py-6">
+              <p className="font-display text-lg font-medium text-ink sm:text-xl">{objective}</p>
             </StaggerItem>
           ))}
         </StaggerGroup>

@@ -83,3 +83,24 @@ p {
   -webkit-text-stroke: 1.5px var(--stroke, #10201a);
   color: transparent;
 }
+
+/* Community photo marquee (CommunityStrip). The track holds the photo set
+   twice, so sliding it by exactly half its width lands the second copy where
+   the first began: a seamless right-to-left loop. Duration is set per-use via
+   --marquee-duration so it scales with the number of photos. Paused on hover,
+   on keyboard focus inside it, and by its pause button (data-paused). */
+@keyframes marquee-rtl {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: marquee-rtl var(--marquee-duration, 40s) linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee[data-paused='true'] .marquee-track {
+  animation-play-state: paused;
+}
+/* Deliberately NOT disabled under prefers-reduced-motion: the site owner
+   wants this strip moving for every visitor. The visible Pause button (and
+   hover/focus pause) is the user's control over it instead. */

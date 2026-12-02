@@ -109,7 +109,7 @@ export function Hero() {
             {banner.ribbon_text}
           </Ribbon>
           <h1
-            className={`mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl ${hasPhoto ? 'text-white' : 'text-ink'}`}
+            className={`mt-6 text-balance font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl ${hasPhoto ? 'text-white' : 'text-ink'}`}
           >
             {words.map((word, i) => (
               <Fragment key={i}>
